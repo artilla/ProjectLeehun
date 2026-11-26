@@ -1,4 +1,5 @@
 ---
+import HeroMe from '../assets/hero-me.svg';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -14,6 +15,7 @@ import { SITE_DESCRIPTION, SITE_TITLE, sitePath } from '../consts';
 	<body>
 		<Header />
 		<main>
+			<HeroMe id="studio-hero" />
 			<h1>{SITE_TITLE}</h1>
 			<p>글과 작업 기록을 모으는 공간입니다.</p>
 			<a href={sitePath('/blog/')}>글 목록 보기 <span aria-hidden="true">→</span></a>
@@ -23,3 +25,62 @@ import { SITE_DESCRIPTION, SITE_TITLE, sitePath } from '../consts';
 		</Footer>
 	</body>
 </html>
+
+<style>
+	:global(#studio-hero) {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-bottom: clamp(1.25rem, 4vw, 2rem);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(#studio-hero #screen-cursor) {
+			animation: cursor-blink 1.2s step-end infinite;
+		}
+
+		@keyframes cursor-blink {
+			0%, 100% { opacity: 1; }
+			55% { opacity: 0; }
+		}
+	}
+
+	@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+		:global(#studio-hero .shelf-item > g) {
+			transition: translate 160ms ease-out;
+		}
+
+		:global(#studio-hero .shelf-item:hover > g) {
+			translate: 0 -4px;
+		}
+	}
+</style>
+
+<script>
+	const head = document.querySelector<SVGGElement>('#studio-hero #me-head');
+	const eyes = head?.querySelector<SVGGElement>('#me-eyes');
+
+	if (head && eyes) {
+		const motion = matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)');
+		const bounds = eyes.getBBox();
+		const centerX = bounds.x + bounds.width / 2;
+		const centerY = bounds.y + bounds.height / 2;
+		const rest = () => eyes.style.removeProperty('transform');
+
+		document.addEventListener('pointermove', (event) => {
+			if (!motion.matches || event.pointerType !== 'mouse') return;
+			const matrix = head.getScreenCTM();
+			if (!matrix) return;
+
+			const pointer = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+			const dx = pointer.x - centerX;
+			const dy = pointer.y - centerY;
+			const distance = Math.max(24, Math.hypot(dx, dy));
+			eyes.style.transform = `translate(${3.5 * dx / distance}px, ${4 * dy / distance}px)`;
+		});
+
+		document.documentElement.addEventListener('pointerleave', rest);
+		window.addEventListener('blur', rest);
+		motion.addEventListener('change', rest);
+	}
+</script>
