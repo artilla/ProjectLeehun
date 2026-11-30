@@ -1,184 +1,243 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="352" viewBox="0 0 752 352"
      role="img" aria-labelledby="hero-me-title hero-me-desc" lang="ko" xml:lang="ko">
   <title id="hero-me-title">작업실의 나</title>
   <desc id="hero-me-desc">둥근 안경을 쓴 개발자가 노트북으로 일한다. 왼쪽에는 코드 화면과 서버가 있고 오른쪽에서는 작은 AI 에이전트가 케이블을 건넨다. 양쪽 선반에는 저울을 얹은 법전, 게임패드, 도표가 그려진 논문 묶음, 만년필을 걸친 공책이 놓여 있다.</desc>
 
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <!-- 왼쪽 선반 · 법률과 게임 -->
-    <g class="shelf-item">
-      <rect x="28" y="14" width="120" height="102" fill="transparent"/>
-      <g id="obj-1" transform="translate(30 15)">
-        <path fill="#2337FF" d="M15 72 H114 Q117 72 116 76 L114 78 H86 Q75 78 75 87 Q75 97 86 97 H114 L116 101 Q116 103 112 103 H14 Q0 103 0 88 Q0 73 15 72Z"/>
-        <path fill="#E5E9F0" d="M84 77 H114 Q112 87 114 98 H84 Q74 98 74 88 Q74 78 84 77Z"/>
-        <path fill="none" stroke="#60739F" stroke-width="1.2" d="M82 84 H111 M82 90 H111"/>
-        <path fill="none" stroke="#FFFFFF" stroke-width="3.4" d="M19 78 Q13 88 18 99 M30 78 Q24 88 29 99"/>
-        <g fill="#0F1219">
-          <path d="M61 13 H68 L69 60 Q79 61 80 67 Q86 68 87 73 H41 Q42 68 47 67 Q49 62 59 60Z"/>
-          <path d="M31 15 Q45 15 58 8 Q65 5 70 9 Q82 15 96 15 L95 20 Q80 21 65 15 Q47 21 32 20Z"/>
-          <circle cx="64" cy="8" r="6.8"/><circle cx="32" cy="19" r="4.1"/><circle cx="95" cy="19" r="4.1"/>
-        </g>
-        <path fill="none" stroke="#0F1219" stroke-width="2.5" d="M17 47 L32 20 L48 47 M79 47 L95 20 L112 47"/>
-        <path fill="#E8A62C" d="M14 46 H50 Q49 61 33 62 Q18 62 14 48Z M77 46 H114 Q112 61 96 62 Q81 62 77 48Z"/>
-      </g>
-    </g>
+  <defs>
+    <linearGradient id="studio-paper-left" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop stop-color="#fffaf0"/>
+      <stop offset=".88" stop-color="#f7ead6"/>
+      <stop offset="1" stop-color="#e4cfb4"/>
+    </linearGradient>
+    <linearGradient id="studio-paper-right">
+      <stop stop-color="#e1cbb0"/>
+      <stop offset=".1" stop-color="#fff4e2"/>
+      <stop offset="1" stop-color="#fffaf0"/>
+    </linearGradient>
+    <linearGradient id="studio-paper-wall" x2="0%" y2="100%">
+      <stop stop-color="#f9f2e4"/>
+      <stop offset=".82" stop-color="#f4e5cf"/>
+      <stop offset="1" stop-color="#dbc4aa"/>
+    </linearGradient>
+    <radialGradient id="studio-paper-shadow">
+      <stop stop-color="#423325" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#423325" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
 
-    <g class="shelf-item">
-      <rect x="155" y="62" width="98" height="54" fill="transparent"/>
-      <g id="obj-2" transform="translate(157 62)">
-        <path fill="#0F1219" d="M21 2 Q30 0 36 5 Q46 7 54 5 Q64 -1 74 3 Q83 6 87 21 L93 43 Q95 52 88 54 Q82 57 76 49 L65 36 H29 L18 50 Q12 58 5 55 Q-1 53 0 44 L4 22 Q8 4 21 2Z"/>
-        <g fill="#FFFFFF">
-          <path d="M19 11 H25 V17 H31 V23 H25 V29 H19 V23 H13 V17 H19Z"/>
-          <rect x="40" y="23" width="11" height="3.5" rx="1.7"/>
-          <circle cx="70" cy="12" r="3.2"/><circle cx="77" cy="19" r="3.2"/>
-          <circle cx="63" cy="19" r="3.2"/><circle cx="70" cy="26" r="3.2"/>
+  <g transform="translate(16 18)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 책등을 사이에 둔 두 장의 바닥과 접힌 종이 뒷면 -->
+    <ellipse cx="360" cy="315" rx="366" ry="17" fill="url(#studio-paper-shadow)"/>
+    <g class="paper-base">
+      <path fill="#27344e" d="M18 260H703L726 311V318L380 326Q360 334 340 326L-6 318V311Z"/>
+      <path fill="#cdb69b" d="M22 259H698L719 307V314L378 320Q360 326 342 320L1 314V307Z"/>
+      <path fill="none" stroke="#f1dfc5" d="M3 310L343 316Q360 322 377 316L717 310"/>
+      <path fill="url(#studio-paper-left)" d="M22 259L360 268V320Q352 320 342 316L1 309Z"/>
+      <path fill="url(#studio-paper-right)" d="M360 268L698 259L719 309L378 316Q368 320 360 320Z"/>
+      <path fill="none" stroke="#ba9e7e" stroke-opacity=".65" d="M360 270V318"/>
+      <path fill="none" stroke="#ceb494" stroke-opacity=".65" d="M23 302L342 308M379 308L697 302"/>
+    </g>
+    <g class="paper-stand" style="--lift-delay: 100ms">
+      <g>
+        <path fill="#dac3a7" d="M24 264V126L252 123L243 270ZM467 270L455 123L695 126V264Z"/>
+        <path fill="url(#studio-paper-wall)" d="M25 261V124L249 121L240 267ZM469 267L458 121L692 124V261Z"/>
+        <path fill="#b39a80" fill-opacity=".34" d="M25 261L240 267L235 276L30 271ZM469 267L692 261L686 271L474 276Z"/>
+        <path fill="none" stroke="#b99e82" stroke-opacity=".48" d="M39 137L37 260M235 136L227 265M473 136L481 265M680 137L682 260"/>
+      </g>
+      <g>
+        <path fill="#a98d6f" d="M20 118L255 118L246 134L31 134ZM459 118L704 118L693 134L470 134Z"/>
+        <path fill="#dec5a6" d="M26 112H249L258 126H14ZM463 112H695L709 126H455Z"/>
+        <path fill="#fbebd4" d="M26 112H249L258 122H14ZM463 112H695L709 122H455Z"/>
+        <path fill="url(#studio-paper-shadow)" d="M26 112H249L258 122H14ZM463 112H695L709 122H455Z"/>
+        <path fill="#e1c7a6" d="M67 113H101L106 121H63ZM186 112H221L224 121H182ZM498 114H536L540 122H494ZM609 113H650L655 121H605Z"/>
+      </g>
+      <!-- 왼쪽 선반 · 법률과 게임 -->
+      <g class="shelf-item paper-stand" style="--lift-delay: 450ms">
+        <rect x="28" y="14" width="120" height="102" fill="transparent"/>
+        <g id="obj-1" transform="translate(30 15)">
+          <path fill="#2337FF" d="M15 72 H114 Q117 72 116 76 L114 78 H86 Q75 78 75 87 Q75 97 86 97 H114 L116 101 Q116 103 112 103 H14 Q0 103 0 88 Q0 73 15 72Z"/>
+          <path fill="#E5E9F0" d="M84 77 H114 Q112 87 114 98 H84 Q74 98 74 88 Q74 78 84 77Z"/>
+          <path fill="none" stroke="#60739F" stroke-width="1.2" d="M82 84 H111 M82 90 H111"/>
+          <path fill="none" stroke="#FFFFFF" stroke-width="3.4" d="M19 78 Q13 88 18 99 M30 78 Q24 88 29 99"/>
+          <g fill="#0F1219">
+            <path d="M61 13 H68 L69 60 Q79 61 80 67 Q86 68 87 73 H41 Q42 68 47 67 Q49 62 59 60Z"/>
+            <path d="M31 15 Q45 15 58 8 Q65 5 70 9 Q82 15 96 15 L95 20 Q80 21 65 15 Q47 21 32 20Z"/>
+            <circle cx="64" cy="8" r="6.8"/><circle cx="32" cy="19" r="4.1"/><circle cx="95" cy="19" r="4.1"/>
+          </g>
+          <path fill="none" stroke="#0F1219" stroke-width="2.5" d="M17 47 L32 20 L48 47 M79 47 L95 20 L112 47"/>
+          <path fill="#E8A62C" d="M14 46 H50 Q49 61 33 62 Q18 62 14 48Z M77 46 H114 Q112 61 96 62 Q81 62 77 48Z"/>
+        </g>
+      </g>
+
+      <g class="shelf-item paper-stand" style="--lift-delay: 560ms">
+        <rect x="155" y="62" width="98" height="54" fill="transparent"/>
+        <g id="obj-2" transform="translate(157 62)">
+          <path fill="#0F1219" d="M21 2 Q30 0 36 5 Q46 7 54 5 Q64 -1 74 3 Q83 6 87 21 L93 43 Q95 52 88 54 Q82 57 76 49 L65 36 H29 L18 50 Q12 58 5 55 Q-1 53 0 44 L4 22 Q8 4 21 2Z"/>
+          <g fill="#FFFFFF">
+            <path d="M19 11 H25 V17 H31 V23 H25 V29 H19 V23 H13 V17 H19Z"/>
+            <rect x="40" y="23" width="11" height="3.5" rx="1.7"/>
+            <circle cx="70" cy="12" r="3.2"/><circle cx="77" cy="19" r="3.2"/>
+            <circle cx="63" cy="19" r="3.2"/><circle cx="70" cy="26" r="3.2"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 오른쪽 선반 · 연구와 글쓰기 -->
+      <g class="shelf-item paper-stand" style="--lift-delay: 500ms">
+        <rect x="448" y="5" width="130" height="111" fill="transparent"/>
+        <g id="obj-3" transform="translate(449 5)">
+          <path fill="#E5E9F0" stroke="#60739F" stroke-width="1.6" d="M2 48 L59 27 L88 105 L30 115Z"/>
+          <path fill="#E5E9F0" stroke="#60739F" stroke-width="1.6" d="M16 29 L77 13 L98 104 L36 116Z"/>
+          <path fill="#E5E9F0" stroke="#60739F" stroke-width="1.8" d="M39 12 L102 13 L101 105 L36 110Z"/>
+          <path fill="#FFFFFF" stroke="#60739F" stroke-width="1.6" d="M63 1 Q63 0 66 1 L128 15 L112 106 L42 96Z"/>
+          <path fill="none" stroke="#2337FF" stroke-width="2.7" d="M68 60 L92 53 L98 28 M92 53 L104 75"/>
+          <g fill="#2337FF">
+            <circle cx="68" cy="60" r="8.5"/><circle cx="92" cy="53" r="5.9"/>
+            <circle cx="98" cy="28" r="8.5"/><circle cx="104" cy="75" r="8.5"/>
+          </g>
+        </g>
+      </g>
+
+      <g class="shelf-item paper-stand" style="--lift-delay: 620ms">
+        <rect x="572" y="39" width="133" height="77" fill="transparent"/>
+        <g id="obj-4" transform="translate(573 39)">
+          <path fill="#0F1219" d="M16 17 Q43 4 68 16 Q99 3 130 14 L125 80 Q98 73 62 80 Q29 73 0 80Z"/>
+          <path fill="#FFFFFF" stroke="#60739F" stroke-width="1.5" d="M19 13 Q43 2 69 14 L59 76 Q37 68 5 76Z"/>
+          <path fill="#FFFFFF" stroke="#60739F" stroke-width="1.5" d="M69 14 Q94 2 129 12 L120 76 Q91 69 59 76Z"/>
+          <path fill="none" stroke="#60739F" stroke-width="2.4" d="M29 20 Q44 15 59 20 M27 29 Q43 23 57 29 M24 38 Q40 32 55 38 M22 49 Q38 44 53 49 M18 61 Q35 56 51 62 M78 23 Q89 18 104 20 M79 33 Q98 26 113 33 M78 43 Q96 37 111 43 M75 55 Q94 49 110 55 M83 61 Q97 58 113 62"/>
+          <path fill="#E8A62C" d="M79 48 L87 54 L73 66 L64 69 L67 59Z"/>
+          <path fill="#0F1219" d="M78 49 L113 7 Q117 2 122 6 Q126 9 122 14 L87 55 Q84 57 78 49Z"/>
+          <path fill="none" stroke="#E8A62C" stroke-width="3" d="M116 6 Q121 5 123 10"/>
+          <path fill="none" stroke="#0F1219" stroke-width="1.2" d="M66 67 L72 61"/>
+          <circle cx="72.3" cy="60.8" r="1.4" fill="#0F1219"/>
         </g>
       </g>
     </g>
-    <rect x="14" y="116" width="245" height="10.5" rx="5.2" fill="#0F1219"/>
-
-    <!-- 오른쪽 선반 · 연구와 글쓰기 -->
-    <g class="shelf-item">
-      <rect x="448" y="5" width="130" height="111" fill="transparent"/>
-      <g id="obj-3" transform="translate(449 5)">
-        <path fill="#E5E9F0" stroke="#60739F" stroke-width="1.6" d="M2 48 L59 27 L88 105 L30 115Z"/>
-        <path fill="#E5E9F0" stroke="#60739F" stroke-width="1.6" d="M16 29 L77 13 L98 104 L36 116Z"/>
-        <path fill="#E5E9F0" stroke="#60739F" stroke-width="1.8" d="M39 12 L102 13 L101 105 L36 110Z"/>
-        <path fill="#FFFFFF" stroke="#60739F" stroke-width="1.6" d="M63 1 Q63 0 66 1 L128 15 L112 106 L42 96Z"/>
-        <path fill="none" stroke="#2337FF" stroke-width="2.7" d="M68 60 L92 53 L98 28 M92 53 L104 75"/>
-        <g fill="#2337FF">
-          <circle cx="68" cy="60" r="8.5"/><circle cx="92" cy="53" r="5.9"/>
-          <circle cx="98" cy="28" r="8.5"/><circle cx="104" cy="75" r="8.5"/>
-        </g>
-      </g>
+    <g class="paper-ground-shadows" fill="url(#studio-paper-shadow)">
+      <ellipse cx="104" cy="288" rx="94" ry="10"/>
+      <ellipse cx="365" cy="293" rx="145" ry="15"/>
+      <ellipse cx="610" cy="289" rx="100" ry="11"/>
     </g>
-
-    <g class="shelf-item">
-      <rect x="572" y="39" width="133" height="77" fill="transparent"/>
-      <g id="obj-4" transform="translate(573 39)">
-        <path fill="#0F1219" d="M16 17 Q43 4 68 16 Q99 3 130 14 L125 80 Q98 73 62 80 Q29 73 0 80Z"/>
-        <path fill="#FFFFFF" stroke="#60739F" stroke-width="1.5" d="M19 13 Q43 2 69 14 L59 76 Q37 68 5 76Z"/>
-        <path fill="#FFFFFF" stroke="#60739F" stroke-width="1.5" d="M69 14 Q94 2 129 12 L120 76 Q91 69 59 76Z"/>
-        <path fill="none" stroke="#60739F" stroke-width="2.4" d="M29 20 Q44 15 59 20 M27 29 Q43 23 57 29 M24 38 Q40 32 55 38 M22 49 Q38 44 53 49 M18 61 Q35 56 51 62 M78 23 Q89 18 104 20 M79 33 Q98 26 113 33 M78 43 Q96 37 111 43 M75 55 Q94 49 110 55 M83 61 Q97 58 113 62"/>
-        <path fill="#E8A62C" d="M79 48 L87 54 L73 66 L64 69 L67 59Z"/>
-        <path fill="#0F1219" d="M78 49 L113 7 Q117 2 122 6 Q126 9 122 14 L87 55 Q84 57 78 49Z"/>
-        <path fill="none" stroke="#E8A62C" stroke-width="3" d="M116 6 Q121 5 123 10"/>
-        <path fill="none" stroke="#0F1219" stroke-width="1.2" d="M66 67 L72 61"/>
-        <circle cx="72.3" cy="60.8" r="1.4" fill="#0F1219"/>
-      </g>
-    </g>
-    <rect x="455" y="116" width="254" height="10.5" rx="5.2" fill="#0F1219"/>
 
     <!-- 코드 화면과 서버 -->
-    <g id="screen" transform="translate(3 151)">
-      <path fill="#0F1219" d="M52 106 H84 L81 127 H98 Q104 127 105 134 H29 Q30 128 36 127 H48Z"/>
-      <path fill="#0F1219" d="M9 0 L135 5 Q144 5 144 15 L142 100 Q142 108 133 108 L7 113 Q0 113 0 104 V10 Q0 2 9 0Z"/>
-      <path fill="#E5E9F0" d="M10 5 L134 10 Q139 10 139 16 L137 98 Q137 102 132 103 L9 108 Q6 108 6 104 V10 Q6 5 10 5Z"/>
-      <path fill="#0F1219" d="M13 11 L131 15 Q134 15 134 18 L132 94 Q132 97 129 97 L13 102 Q11 102 11 99 V14 Q11 12 13 11Z"/>
-      <g fill="none" stroke-width="5.4">
-        <path stroke="#2337FF" d="M25 24 L62 25 M38 36 H55 M25 48 H75 M25 60 H48 M38 71 H52 M25 84 L64 83"/>
-        <path stroke="#E5E9F0" d="M59 36 L99 37 M55 71 L92 70"/>
+    <g class="paper-stand paper-face" style="--lift-delay: 290ms">
+      <g id="screen" transform="translate(3 151)">
+        <path fill="#0F1219" d="M52 106 H84 L81 127 H98 Q104 127 105 134 H29 Q30 128 36 127 H48Z"/>
+        <path fill="#0F1219" d="M9 0 L135 5 Q144 5 144 15 L142 100 Q142 108 133 108 L7 113 Q0 113 0 104 V10 Q0 2 9 0Z"/>
+        <path fill="#E5E9F0" d="M10 5 L134 10 Q139 10 139 16 L137 98 Q137 102 132 103 L9 108 Q6 108 6 104 V10 Q6 5 10 5Z"/>
+        <path fill="#0F1219" d="M13 11 L131 15 Q134 15 134 18 L132 94 Q132 97 129 97 L13 102 Q11 102 11 99 V14 Q11 12 13 11Z"/>
+        <g fill="none" stroke-width="5.4">
+          <path stroke="#2337FF" d="M25 24 L62 25 M38 36 H55 M25 48 H75 M25 60 H48 M38 71 H52 M25 84 L64 83"/>
+          <path stroke="#E5E9F0" d="M59 36 L99 37 M55 71 L92 70"/>
+        </g>
+        <rect id="screen-cursor" x="70" y="79" width="3" height="8" rx="0.7" fill="#FFFFFF"/>
       </g>
-      <rect id="screen-cursor" x="70" y="79" width="3" height="8" rx="0.7" fill="#FFFFFF"/>
-    </g>
-    <g transform="translate(115 205)">
-      <rect x="2" y="4" width="92" height="77" rx="5" fill="#0F1219"/>
-      <g fill="#60739F">
-        <rect x="0" y="0" width="96" height="27" rx="6"/>
-        <rect x="0" y="29" width="96" height="23" rx="5"/>
-        <rect x="0" y="54" width="96" height="26" rx="5"/>
-      </g>
-      <path fill="none" stroke="#0F1219" stroke-width="4.8" d="M14 10 V19 M23 10 V19 M32 10 V19 M14 36 V44 M23 36 V44 M32 36 V44 M14 63 V71 M23 63 V71 M32 63 V71"/>
-      <g fill="#FFFFFF">
-        <circle cx="63" cy="15" r="3.2"/><circle cx="73" cy="15" r="3.2"/>
-        <circle cx="63" cy="41" r="3.2"/><circle cx="73" cy="41" r="3.2"/>
-        <circle cx="63" cy="67" r="3.2"/><circle cx="73" cy="67" r="3.2"/>
-      </g>
-      <g fill="#2337FF">
-        <circle cx="83" cy="15" r="3.3"/><circle cx="83" cy="41" r="3.3"/><circle cx="83" cy="67" r="3.3"/>
+      <g transform="translate(115 205)">
+        <rect x="2" y="4" width="92" height="77" rx="5" fill="#0F1219"/>
+        <g fill="#60739F">
+          <rect x="0" y="0" width="96" height="27" rx="6"/>
+          <rect x="0" y="29" width="96" height="23" rx="5"/>
+          <rect x="0" y="54" width="96" height="26" rx="5"/>
+        </g>
+        <path fill="none" stroke="#0F1219" stroke-width="4.8" d="M14 10 V19 M23 10 V19 M32 10 V19 M14 36 V44 M23 36 V44 M32 36 V44 M14 63 V71 M23 63 V71 M32 63 V71"/>
+        <g fill="#FFFFFF">
+          <circle cx="63" cy="15" r="3.2"/><circle cx="73" cy="15" r="3.2"/>
+          <circle cx="63" cy="41" r="3.2"/><circle cx="73" cy="41" r="3.2"/>
+          <circle cx="63" cy="67" r="3.2"/><circle cx="73" cy="67" r="3.2"/>
+        </g>
+        <g fill="#2337FF">
+          <circle cx="83" cy="15" r="3.3"/><circle cx="83" cy="41" r="3.3"/><circle cx="83" cy="67" r="3.3"/>
+        </g>
       </g>
     </g>
 
     <!-- 몸통 · 셔츠의 뒤쪽 실루엣은 팔과 머리 아래까지 이어진다. -->
-    <path fill="#2337FF" d="M321 126 Q340 125 356 129 L390 130 Q410 136 431 142 Q449 147 457 164 L473 197 L455 284 H240 L242 200 Q241 172 256 155 Q265 147 280 142Z"/>
-    <path fill="#FFFFFF" d="M330 102 Q342 111 361 108 L389 119 L382 145 Q377 163 361 170 Q343 168 331 149 L322 130Z"/>
-    <path fill="#0F1219" d="M349 118 L386 121 L382 143 Q364 143 349 121Z M341 157 Q359 172 378 158 L360 190Z"/>
-    <path fill="#2337FF" d="M316 131 L328 121 Q332 148 352 176 L330 160 L310 168Z M386 127 L398 130 L405 168 L386 160 L369 177 Q382 150 386 127Z"/>
-    <path fill="none" stroke="#0F1219" stroke-width="2.8" d="M315 135 L310 168 L330 160 L351 182 M398 134 L405 167 L387 160 L373 181"/>
-    <path fill="none" stroke="#0F1219" stroke-width="1.8" d="M368 181 Q357 196 357 205 L355 245 M438 162 L433 195"/>
-    <circle cx="366" cy="206" r="3.1" fill="#0F1219"/>
+    <g class="paper-stand paper-face" style="--lift-delay: 350ms">
+      <path fill="#2337FF" d="M321 126 Q340 125 356 129 L390 130 Q410 136 431 142 Q449 147 457 164 L473 197 L455 284 H240 L242 200 Q241 172 256 155 Q265 147 280 142Z"/>
+      <path fill="#FFFFFF" d="M330 102 Q342 111 361 108 L389 119 L382 145 Q377 163 361 170 Q343 168 331 149 L322 130Z"/>
+      <path fill="#0F1219" d="M349 118 L386 121 L382 143 Q364 143 349 121Z M341 157 Q359 172 378 158 L360 190Z"/>
+      <path fill="#2337FF" d="M316 131 L328 121 Q332 148 352 176 L330 160 L310 168Z M386 127 L398 130 L405 168 L386 160 L369 177 Q382 150 386 127Z"/>
+      <path fill="none" stroke="#0F1219" stroke-width="2.8" d="M315 135 L310 168 L330 160 L351 182 M398 134 L405 167 L387 160 L373 181"/>
+      <path fill="none" stroke="#0F1219" stroke-width="1.8" d="M368 181 Q357 196 357 205 L355 245 M438 162 L433 195"/>
+      <circle cx="366" cy="206" r="3.1" fill="#0F1219"/>
 
-    <!-- 머리의 회전축은 목, 눈동자의 좌표는 머리 기준이다. -->
-    <g transform="translate(346 128)">
-      <g id="me-head">
-        <!-- hair silhouette, including the locks at the nape -->
-        <path fill="#60739F" d="M-13 -17 Q-20 -4 -26 -10 Q-30 -8 -33 -10 Q-37 -13 -36 -19 Q-43 -17 -48 -23 Q-54 -26 -51 -33 Q-59 -33 -59 -41 Q-63 -45 -62 -52 Q-57 -50 -54 -57 Q-60 -54 -61 -59 Q-61 -63 -56 -68 Q-61 -67 -59 -72 Q-59 -87 -44 -92 Q-38 -93 -36 -96 Q-45 -96 -43 -109 Q-35 -102 -27 -110 Q-14 -126 0 -124 Q9 -123 19 -126 Q36 -128 44 -115 L46 -122 Q52 -119 49 -110 Q63 -110 68 -96 Q72 -95 73 -90 L68 -88 Q73 -84 66 -78 L58 -64 L46 -33Z"/>
-        <!-- face and ear -->
-        <path fill="#FFFFFF" d="M-8 -54 Q4 -56 12 -76 Q20 -93 32 -89 Q42 -86 46 -89 Q51 -91 55 -93 Q63 -87 64 -68 L63 -56 Q61 -48 68 -40 Q74 -33 65 -31 L60 -30 Q65 -21 59 -10 Q55 -2 43 2 Q22 6 9 -3 Q-1 -10 -5 -26 Q-12 -25 -18 -29 Q-30 -33 -29 -44 Q-29 -53 -20 -52 Q-13 -53 -8 -48Z"/>
-        <path fill="#60739F" d="M-9 -48 Q-6 -50 -5 -44 Q-3 -24 9 -22 Q16 -20 20 -27 Q26 -35 36 -33 Q47 -30 52 -34 Q59 -37 64 -32 Q70 -27 67 -15 Q66 -4 54 3 Q46 8 32 6 Q11 5 2 -6 Q-8 -18 -8 -28Z"/>
-        <path fill="#FFFFFF" d="M30 -24 Q35 -26 40 -24 Q45 -23 51 -25 Q56 -27 57 -23 Q57 -18 52 -16 Q49 -14 45 -17 Q42 -19 38 -16 Q35 -14 31 -17 Q27 -20 30 -24Z"/>
-        <path fill="none" stroke="#0F1219" stroke-width="2.4" d="M-23 -41 Q-19 -48 -13 -40 Q-18 -42 -18 -35"/>
-        <!-- carved highlights follow the sweep of the hair -->
-        <path fill="none" stroke="#FFFFFF" stroke-width="3.2" d="M2 -112 C10 -108 19 -113 27 -109 Q35 -106 38 -99 M-21 -85 Q-11 -77 0 -90 Q13 -108 24 -103 M-34 -63 Q-23 -55 -11 -65 L-4 -72"/>
-        <path fill="#60739F" d="M17 -68 Q24 -76 33 -72 Q37 -69 33 -67 Q24 -67 17 -63Z M49 -71 Q56 -78 63 -72 L63 -68 Q57 -70 50 -67Z"/>
-        <!-- nose, bridge, and transparent spectacle rims -->
-        <path fill="none" stroke="#0F1219" stroke-width="2.4" d="M48 -55 Q50 -49 54 -44 Q57 -40 52 -38 L48 -37"/>
-        <g fill="none" stroke="#0F1219">
-          <path stroke-width="3.4" d="M-8 -52 L18 -53 M42 -56 Q46 -60 48 -56 M65 -62 L69 -63"/>
-          <ellipse cx="29" cy="-50" rx="11" ry="11.7" stroke-width="3.5"/>
-          <ellipse cx="57.3" cy="-54" rx="8.5" ry="10.6" stroke-width="3.2"/>
-        </g>
-        <g id="me-eyes" fill="#0F1219" transform="translate(2.8 -1.5)">
-          <ellipse cx="29.2" cy="-50.2" rx="3.4" ry="4.1"/>
-          <ellipse cx="56.8" cy="-53.5" rx="2.8" ry="3.8"/>
+      <!-- 머리의 회전축은 목, 눈동자의 좌표는 머리 기준이다. -->
+      <g transform="translate(346 128)">
+        <g id="me-head">
+          <!-- hair silhouette, including the locks at the nape -->
+          <path fill="#60739F" d="M-13 -17 Q-20 -4 -26 -10 Q-30 -8 -33 -10 Q-37 -13 -36 -19 Q-43 -17 -48 -23 Q-54 -26 -51 -33 Q-59 -33 -59 -41 Q-63 -45 -62 -52 Q-57 -50 -54 -57 Q-60 -54 -61 -59 Q-61 -63 -56 -68 Q-61 -67 -59 -72 Q-59 -87 -44 -92 Q-38 -93 -36 -96 Q-45 -96 -43 -109 Q-35 -102 -27 -110 Q-14 -126 0 -124 Q9 -123 19 -126 Q36 -128 44 -115 L46 -122 Q52 -119 49 -110 Q63 -110 68 -96 Q72 -95 73 -90 L68 -88 Q73 -84 66 -78 L58 -64 L46 -33Z"/>
+          <!-- face and ear -->
+          <path fill="#FFFFFF" d="M-8 -54 Q4 -56 12 -76 Q20 -93 32 -89 Q42 -86 46 -89 Q51 -91 55 -93 Q63 -87 64 -68 L63 -56 Q61 -48 68 -40 Q74 -33 65 -31 L60 -30 Q65 -21 59 -10 Q55 -2 43 2 Q22 6 9 -3 Q-1 -10 -5 -26 Q-12 -25 -18 -29 Q-30 -33 -29 -44 Q-29 -53 -20 -52 Q-13 -53 -8 -48Z"/>
+          <path fill="#60739F" d="M-9 -48 Q-6 -50 -5 -44 Q-3 -24 9 -22 Q16 -20 20 -27 Q26 -35 36 -33 Q47 -30 52 -34 Q59 -37 64 -32 Q70 -27 67 -15 Q66 -4 54 3 Q46 8 32 6 Q11 5 2 -6 Q-8 -18 -8 -28Z"/>
+          <path fill="#FFFFFF" d="M30 -24 Q35 -26 40 -24 Q45 -23 51 -25 Q56 -27 57 -23 Q57 -18 52 -16 Q49 -14 45 -17 Q42 -19 38 -16 Q35 -14 31 -17 Q27 -20 30 -24Z"/>
+          <path fill="none" stroke="#0F1219" stroke-width="2.4" d="M-23 -41 Q-19 -48 -13 -40 Q-18 -42 -18 -35"/>
+          <!-- carved highlights follow the sweep of the hair -->
+          <path fill="none" stroke="#FFFFFF" stroke-width="3.2" d="M2 -112 C10 -108 19 -113 27 -109 Q35 -106 38 -99 M-21 -85 Q-11 -77 0 -90 Q13 -108 24 -103 M-34 -63 Q-23 -55 -11 -65 L-4 -72"/>
+          <path fill="#60739F" d="M17 -68 Q24 -76 33 -72 Q37 -69 33 -67 Q24 -67 17 -63Z M49 -71 Q56 -78 63 -72 L63 -68 Q57 -70 50 -67Z"/>
+          <!-- nose, bridge, and transparent spectacle rims -->
+          <path fill="none" stroke="#0F1219" stroke-width="2.4" d="M48 -55 Q50 -49 54 -44 Q57 -40 52 -38 L48 -37"/>
+          <g fill="none" stroke="#0F1219">
+            <path stroke-width="3.4" d="M-8 -52 L18 -53 M42 -56 Q46 -60 48 -56 M65 -62 L69 -63"/>
+            <ellipse cx="29" cy="-50" rx="11" ry="11.7" stroke-width="3.5"/>
+            <ellipse cx="57.3" cy="-54" rx="8.5" ry="10.6" stroke-width="3.2"/>
+          </g>
+          <g id="me-eyes" fill="#0F1219" transform="translate(2.8 -1.5)">
+            <ellipse cx="29.2" cy="-50.2" rx="3.4" ry="4.1"/>
+            <ellipse cx="56.8" cy="-53.5" rx="2.8" ry="3.8"/>
+          </g>
         </g>
       </g>
-    </g>
 
-    <!-- 팔은 어깨를 중심으로 회전한다. -->
-    <g transform="translate(267 160)">
-      <g id="me-arm">
-        <path fill="#2337FF" d="M-9 -8 Q3 -14 10 -1 Q24 20 20 48 Q19 67 12 79 L-3 90 L-42 80 Q-45 71 -40 57 L-30 22 Q-22 -3 -9 -8Z"/>
-        <path fill="none" stroke="#0F1219" stroke-width="2" d="M6 1 Q23 19 18 59 M30 34 Q29 52 20 67"/>
-        <path fill="#E5E9F0" d="M-46 74 Q-39 59 -22 58 Q-4 55 11 65 Q21 70 19 79 L15 87 Q20 89 15 97 Q0 94 -12 95 L-44 105 Q-52 99 -47 89 Q-50 84 -46 74Z"/>
-        <path fill="#FFFFFF" d="M-44 83 Q-34 72 -18 72 Q-2 70 14 80 L15 86 Q-2 76 -19 79 Q-36 81 -45 94Z"/>
-        <path fill="none" stroke="#0F1219" stroke-width="2.9" d="M-45 84 Q-39 70 -20 69 Q0 67 16 80 M-45 97 Q-40 83 -23 79 Q-4 75 13 86"/>
-        <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.8" d="M-31 94 Q-12 86 3 94 L34 100 Q40 99 47 93 L58 85 Q63 80 71 81 Q84 82 90 91 L94 103 Q95 110 91 113 Q88 114 85 111 Q84 118 78 117 Q75 122 69 118 L59 112 Q55 112 51 118 Q49 121 43 122 H35 L32 126 H-37 Q-43 121 -42 112 Q-42 101 -31 94Z"/>
-        <path fill="none" stroke="#0F1219" stroke-width="2.7" d="M70 90 Q80 93 84 103 L88 110 M61 99 Q72 101 77 112 L80 116"/>
+      <!-- 팔은 어깨를 중심으로 회전한다. -->
+      <g transform="translate(267 160)">
+        <g id="me-arm">
+          <path fill="#2337FF" d="M-9 -8 Q3 -14 10 -1 Q24 20 20 48 Q19 67 12 79 L-3 90 L-42 80 Q-45 71 -40 57 L-30 22 Q-22 -3 -9 -8Z"/>
+          <path fill="none" stroke="#0F1219" stroke-width="2" d="M6 1 Q23 19 18 59 M30 34 Q29 52 20 67"/>
+          <path fill="#E5E9F0" d="M-46 74 Q-39 59 -22 58 Q-4 55 11 65 Q21 70 19 79 L15 87 Q20 89 15 97 Q0 94 -12 95 L-44 105 Q-52 99 -47 89 Q-50 84 -46 74Z"/>
+          <path fill="#FFFFFF" d="M-44 83 Q-34 72 -18 72 Q-2 70 14 80 L15 86 Q-2 76 -19 79 Q-36 81 -45 94Z"/>
+          <path fill="none" stroke="#0F1219" stroke-width="2.9" d="M-45 84 Q-39 70 -20 69 Q0 67 16 80 M-45 97 Q-40 83 -23 79 Q-4 75 13 86"/>
+          <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.8" d="M-31 94 Q-12 86 3 94 L34 100 Q40 99 47 93 L58 85 Q63 80 71 81 Q84 82 90 91 L94 103 Q95 110 91 113 Q88 114 85 111 Q84 118 78 117 Q75 122 69 118 L59 112 Q55 112 51 118 Q49 121 43 122 H35 L32 126 H-37 Q-43 121 -42 112 Q-42 101 -31 94Z"/>
+          <path fill="none" stroke="#0F1219" stroke-width="2.7" d="M70 90 Q80 93 84 103 L88 110 M61 99 Q72 101 77 112 L80 116"/>
+        </g>
       </g>
-    </g>
 
-    <!-- 노트북은 손 앞쪽에 놓인다. -->
-    <path fill="#0F1219" d="M304 280 H485 Q490 280 490 286 H297 Q297 280 304 280Z"/>
-    <path fill="#60739F" d="M307 282 H365 V286 H301 Q301 282 307 282Z"/>
-    <path fill="#E5E9F0" d="M389 192 H507 Q515 192 513 200 L491 281 Q490 286 484 286 H364 Q357 286 360 279 L382 198 Q383 192 389 192Z"/>
-    <path fill="#0F1219" d="M447 242 Q446 251 438 253 Q429 254 428 247 Q427 238 435 234 Q445 230 447 238Z"/>
+      <!-- 노트북은 손 앞쪽에 놓인다. -->
+      <path fill="#0F1219" d="M304 280 H485 Q490 280 490 286 H297 Q297 280 304 280Z"/>
+      <path fill="#60739F" d="M307 282 H365 V286 H301 Q301 282 307 282Z"/>
+      <path fill="#E5E9F0" d="M389 192 H507 Q515 192 513 200 L491 281 Q490 286 484 286 H364 Q357 286 360 279 L382 198 Q383 192 389 192Z"/>
+      <path fill="#0F1219" d="M447 242 Q446 251 438 253 Q429 254 428 247 Q427 238 435 234 Q445 230 447 238Z"/>
+    </g>
 
     <!-- AI 에이전트 · 손에 든 커넥터와 케이블 -->
-    <g transform="translate(638 285)">
-      <g id="agent">
-        <path fill="none" stroke="#2337FF" stroke-width="6" d="M-80 -53 Q-77 -20 -111 -14 Q-127 -12 -132 0"/>
-        <path fill="#60739F" d="M-22 -55 Q-36 -50 -46 -52 Q-58 -54 -71 -64 L-81 -51 Q-62 -36 -46 -31 Q-34 -27 -21 -29Z"/>
-        <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.5" d="M-80 -74 Q-71 -76 -68 -69 Q-64 -59 -72 -51 Q-77 -47 -82 -50 Q-89 -52 -90 -58 Q-91 -62 -87 -65Z"/>
-        <path fill="#0F1219" d="M-102 -95 L-87 -102 L-75 -73 Q-73 -69 -77 -67 L-86 -64 Q-90 -62 -91 -66Z"/>
-        <path fill="#E5E9F0" stroke="#0F1219" stroke-width="1.6" d="M-102 -96 L-89 -101 L-85 -92 L-98 -87Z"/>
-        <path fill="#2337FF" d="M-98 -86 L-82 -93 L-76 -77 L-88 -71 Q-91 -70 -92 -73Z"/>
-        <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.4" d="M-88 -70 Q-84 -72 -81 -68 Q-78 -65 -80 -60 Q-81 -57 -85 -57 Q-90 -58 -91 -62 Q-92 -67 -88 -70Z"/>
-        <path fill="none" stroke="#E8A62C" stroke-width="4.2" d="M-120 -104 L-112 -101 M-113 -116 L-106 -109 M-100 -122 L-99 -115"/>
-        <path fill="none" stroke="#0F1219" stroke-width="3" d="M8 -119 L11 -136"/>
-        <circle cx="11.5" cy="-139" r="8.8" fill="#2337FF"/>
-        <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.4" d="M-24 -58 Q-33 -53 -39 -40 Q-45 -25 -42 -1 H29 Q37 -15 37 -30 Q35 -46 16 -57Z"/>
-        <path fill="#0F1219" d="M-23 -57 L15 -58 Q13 -48 -1 -47 Q-15 -46 -23 -52Z"/>
-        <circle cx="-13" cy="-32" r="7.5" fill="#2337FF"/>
-        <path fill="#60739F" d="M20 -42 Q26 -49 35 -42 Q44 -36 51 -18 Q54 -9 47 -4 L32 -4 Q31 -15 24 -22 Q15 -33 20 -42Z"/>
-        <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.5" d="M29 -13 Q40 -17 47 -11 Q53 -5 48 0 H25Z"/>
-        <path fill="#FFFFFF" stroke="#0F1219" stroke-width="2.7" d="M-7 -1 Q-6 -12 4 -15 Q15 -18 23 -12 Q30 -6 27 0 H-6Z"/>
-        <ellipse cx="-45" cy="-90" rx="8" ry="13" fill="#2337FF"/>
-        <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.6" d="M-44 -104 Q-39 -119 -22 -122 Q-7 -126 12 -122 Q33 -119 41 -105 Q49 -89 42 -74 Q34 -60 17 -57 Q1 -54 -19 -57 Q-38 -60 -44 -71 Q-51 -83 -44 -104Z"/>
-        <path fill="#0F1219" d="M-37 -100 Q-32 -110 -20 -110 Q-5 -110 9 -106 Q23 -102 24 -91 Q26 -81 17 -76 Q10 -72 -3 -74 L-25 -77 Q-39 -80 -40 -88 Q-41 -94 -37 -100Z"/>
-        <path fill="none" stroke="#FFFFFF" stroke-width="3.8" d="M-30 -87 Q-29 -95 -23 -94 Q-19 -94 -17 -88 M-1 -85 Q2 -93 7 -92 Q11 -92 12 -86"/>
-        <ellipse cx="41" cy="-80" rx="9.8" ry="14.2" fill="#2337FF"/>
+    <g class="paper-stand paper-face" style="--lift-delay: 720ms">
+      <g transform="translate(638 285)">
+        <g id="agent">
+          <path class="agent-cable" pathLength="1" fill="none" stroke="#2337FF" stroke-width="6" d="M-80 -53 C-76 -26 -92 -18 -112 -12 C-125 -8 -136 -1 -149 -9"/>
+          <g class="agent-hand">
+            <path fill="#60739F" d="M-22 -55 Q-36 -50 -46 -52 Q-58 -54 -71 -64 L-81 -51 Q-62 -36 -46 -31 Q-34 -27 -21 -29Z"/>
+            <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.5" d="M-80 -74 Q-71 -76 -68 -69 Q-64 -59 -72 -51 Q-77 -47 -82 -50 Q-89 -52 -90 -58 Q-91 -62 -87 -65Z"/>
+            <path fill="#0F1219" d="M-102 -95 L-87 -102 L-75 -73 Q-73 -69 -77 -67 L-86 -64 Q-90 -62 -91 -66Z"/>
+            <path fill="#E5E9F0" stroke="#0F1219" stroke-width="1.6" d="M-102 -96 L-89 -101 L-85 -92 L-98 -87Z"/>
+            <path fill="#2337FF" d="M-98 -86 L-82 -93 L-76 -77 L-88 -71 Q-91 -70 -92 -73Z"/>
+            <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.4" d="M-88 -70 Q-84 -72 -81 -68 Q-78 -65 -80 -60 Q-81 -57 -85 -57 Q-90 -58 -91 -62 Q-92 -67 -88 -70Z"/>
+          </g>
+          <path class="agent-sparks" fill="none" stroke="#E8A62C" stroke-width="4.2" d="M-120 -104 L-112 -101 M-113 -116 L-106 -109 M-100 -122 L-99 -115"/>
+          <path fill="none" stroke="#0F1219" stroke-width="3" d="M8 -119 L11 -136"/>
+          <circle cx="11.5" cy="-139" r="8.8" fill="#2337FF"/>
+          <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.4" d="M-24 -58 Q-33 -53 -39 -40 Q-45 -25 -42 -1 H29 Q37 -15 37 -30 Q35 -46 16 -57Z"/>
+          <path fill="#0F1219" d="M-23 -57 L15 -58 Q13 -48 -1 -47 Q-15 -46 -23 -52Z"/>
+          <circle cx="-13" cy="-32" r="7.5" fill="#2337FF"/>
+          <path fill="#60739F" d="M20 -42 Q26 -49 35 -42 Q44 -36 51 -18 Q54 -9 47 -4 L32 -4 Q31 -15 24 -22 Q15 -33 20 -42Z"/>
+          <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.5" d="M29 -13 Q40 -17 47 -11 Q53 -5 48 0 H25Z"/>
+          <path fill="#FFFFFF" stroke="#0F1219" stroke-width="2.7" d="M-7 -1 Q-6 -12 4 -15 Q15 -18 23 -12 Q30 -6 27 0 H-6Z"/>
+          <ellipse cx="-45" cy="-90" rx="8" ry="13" fill="#2337FF"/>
+          <path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.6" d="M-44 -104 Q-39 -119 -22 -122 Q-7 -126 12 -122 Q33 -119 41 -105 Q49 -89 42 -74 Q34 -60 17 -57 Q1 -54 -19 -57 Q-38 -60 -44 -71 Q-51 -83 -44 -104Z"/>
+          <path fill="#0F1219" d="M-37 -100 Q-32 -110 -20 -110 Q-5 -110 9 -106 Q23 -102 24 -91 Q26 -81 17 -76 Q10 -72 -3 -74 L-25 -77 Q-39 -80 -40 -88 Q-41 -94 -37 -100Z"/>
+          <path fill="none" stroke="#FFFFFF" stroke-width="3.8" d="M-30 -87 Q-29 -95 -23 -94 Q-19 -94 -17 -88 M-1 -85 Q2 -93 7 -92 Q11 -92 12 -86"/>
+          <ellipse cx="41" cy="-80" rx="9.8" ry="14.2" fill="#2337FF"/>
+        </g>
       </g>
     </g>
-    <rect x="2" y="285" width="716" height="12" rx="6" fill="#0F1219"/>
+
   </g>
 </svg>

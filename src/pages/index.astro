@@ -34,9 +34,81 @@ import { SITE_DESCRIPTION, SITE_TITLE, sitePath } from '../consts';
 		margin-bottom: clamp(1.25rem, 4vw, 2rem);
 	}
 
+	:global(#studio-hero .shelf-item > g),
+	:global(#studio-hero .paper-face) {
+		filter: drop-shadow(1px 1.5px 0 #f5e7d5)
+			drop-shadow(1px 1px 0 #aa927b)
+			drop-shadow(2px 3px 2px #47352429);
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
+		:global(#studio-hero .paper-base) {
+			transform-box: fill-box;
+			transform-origin: center top;
+			animation: open-pages 540ms cubic-bezier(.2, .75, .25, 1) both;
+		}
+
+		:global(#studio-hero .paper-stand) {
+			transform-box: fill-box;
+			transform-origin: center bottom;
+			animation: raise-paper 660ms cubic-bezier(.24, .68, .26, 1) var(--lift-delay) both;
+		}
+
+		:global(#studio-hero .paper-ground-shadows) {
+			animation: cast-shadow 680ms ease-out 235ms both;
+		}
+
+		:global(#studio-hero .agent-hand) {
+			transform-box: view-box;
+			transform-origin: -22px -44px;
+			animation: offer-connector 530ms cubic-bezier(.24, .75, .35, 1) 1220ms both;
+		}
+
+		:global(#studio-hero .agent-cable) {
+			stroke-dasharray: 1 1;
+			animation: extend-cable 330ms ease-out 1410ms both;
+		}
+
+		:global(#studio-hero .agent-sparks) {
+			transform-box: fill-box;
+			transform-origin: right bottom;
+			animation: show-sparks 390ms ease-out 1530ms both;
+		}
+
 		:global(#studio-hero #screen-cursor) {
-			animation: cursor-blink 1.2s step-end infinite;
+			animation: cursor-blink 1.2s step-end 950ms infinite;
+		}
+
+		@keyframes open-pages {
+			from { transform: scale(.96, .16); }
+			to { transform: scale(1); }
+		}
+
+		@keyframes raise-paper {
+			from { transform: skewX(-25deg) scaleY(.075); }
+			73% { transform: skewX(3deg) scaleY(1.035); }
+			to { transform: none; }
+		}
+
+		@keyframes cast-shadow {
+			from { opacity: 0; }
+			to { opacity: 1; }
+		}
+
+		@keyframes offer-connector {
+			from { transform: rotate(23deg) scale(.87); }
+			76% { transform: rotate(-4deg) scale(1.025); }
+			to { transform: none; }
+		}
+
+		@keyframes extend-cable {
+			from { stroke-dashoffset: 1; }
+			to { stroke-dashoffset: 0; }
+		}
+
+		@keyframes show-sparks {
+			from { opacity: 0; transform: scale(.5); }
+			65%, to { opacity: 1; transform: none; }
 		}
 
 		@keyframes cursor-blink {
