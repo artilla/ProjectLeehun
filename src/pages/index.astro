@@ -3,8 +3,9 @@ import HeroMe from '../assets/hero-me.svg';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import StudioStory from '../components/StudioStory.astro';
 import VisitorStats from '../components/VisitorStats.astro';
-import { SITE_DESCRIPTION, SITE_TITLE, sitePath } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
 <!doctype html>
@@ -14,11 +15,10 @@ import { SITE_DESCRIPTION, SITE_TITLE, sitePath } from '../consts';
 	</head>
 	<body>
 		<Header />
-		<main>
-			<HeroMe id="studio-hero" />
-			<h1>{SITE_TITLE}</h1>
-			<p>글과 작업 기록을 모으는 공간입니다.</p>
-			<a href={sitePath('/blog/')}>글 목록 보기 <span aria-hidden="true">→</span></a>
+		<main class="studio-page">
+			<StudioStory>
+				<HeroMe id="studio-hero" />
+			</StudioStory>
 		</main>
 		<Footer>
 			<VisitorStats />
@@ -27,6 +27,13 @@ import { SITE_DESCRIPTION, SITE_TITLE, sitePath } from '../consts';
 </html>
 
 <style>
+	.studio-page {
+		box-sizing: border-box;
+		width: min(100%, 72rem);
+		max-width: none;
+		padding-inline: clamp(1rem, 4vw, 3rem);
+	}
+
 	:global(#studio-hero) {
 		display: block;
 		width: 100%;

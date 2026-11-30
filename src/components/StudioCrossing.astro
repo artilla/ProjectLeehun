@@ -1,0 +1,147 @@
+---
+const scenes = [
+	{ mode: 'before', caption: '처음엔 표지판이 갈림길 뒤에 있었다.' },
+	{ mode: 'after', caption: '표지판을 앞으로 옮기자 갈림길에서 방향을 골랐다.' },
+	{ mode: 'sequence', caption: '스크롤해서 표지판을 옮기고 다시 걸어보기 ↓' },
+];
+---
+
+<div class="crossing">
+	<div class="crossing-boards">
+		{scenes.map(({ mode, caption }) => (
+			<figure class:list={['crossing-card', mode]} data-board={mode}>
+				<svg viewBox="0 0 560 335" aria-hidden="true" focusable="false">
+					<defs>
+						<pattern id={`crossing-grid-${mode}`} width="25" height="25" patternUnits="userSpaceOnUse">
+							<path d="M25 0H0V25" fill="none" stroke="#b5aa92" stroke-opacity=".33"/>
+						</pattern>
+					</defs>
+					<path class="board-edge" d="M30 45 526 45 550 304 26 314 10 299Z" fill="#2c354d"/>
+					<path class="board-edge" d="M30 37 526 37 550 299 25 306 10 292Z" fill="#c4ad91"/>
+					<path class="board-plane" d="M30 37 526 37 550 292 25 299 10 290Z" fill="#e7eacb"/>
+					<path class="board-plane" d="M30 37 526 37 550 292 25 299 10 290Z" fill={`url(#crossing-grid-${mode})`}/>
+					<path d="M122 107Q191 95 275 181Q358 96 487 94M275 181Q261 226 253 283"
+						fill="none" stroke="#a99776" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+					<path d="M122 102Q191 90 275 177Q358 91 487 89M275 177Q261 222 253 279"
+						fill="none" stroke="#fff7e7" stroke-width="39" stroke-linecap="round" stroke-linejoin="round"/>
+					<path d="M122 102Q191 90 275 177Q358 91 487 89M275 177Q261 222 253 279"
+						fill="none" stroke="#dfcdab" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+
+					<g class="board-landmarks">
+						<!-- Cut paper silhouettes with visible tabs and cast shadows. -->
+						<g transform="translate(83 180)">
+							<ellipse cx="7" cy="21" rx="45" ry="11" fill="#7a8266" opacity=".25"/>
+							<path d="M-14 9H19L27 27H-22Z" fill="#c8ba95"/>
+							<path d="M-4-51 24 4H14L26 18H-34L-24 4H-33Z" fill="#547366" stroke="#f0ebcd" stroke-width="3" stroke-linejoin="round"/>
+							<path d="M-4-45V15" fill="none" stroke="#9baf83" stroke-width="2" opacity=".75"/>
+						</g>
+						<g transform="translate(463 230)">
+							<ellipse cx="5" cy="19" rx="41" ry="9" fill="#7a8266" opacity=".25"/>
+							<path d="M-11 6H23L31 24H-20Z" fill="#c8ba95"/>
+							<path d="M-14 13Q-34 5-22-10Q-11-24 1-12Q11-33 30-17Q40-5 32 13Z" fill="#a5b78d" stroke="#f0ebcd" stroke-width="3"/>
+							<path d="M3 11Q-2-1 8-12" fill="none" stroke="#647f6a" stroke-width="2"/>
+						</g>
+						<g transform="translate(54 66)" fill="none" stroke="#799079" stroke-width="2" stroke-linecap="round">
+							<path d="M0 12Q0 4-5 0M0 12Q0 3 5 2M455 122Q455 113 450 110M455 122Q456 114 462 112M91 188Q91 183 85 179M91 188Q92 181 97 180"/>
+						</g>
+					</g>
+
+					<path class="approach" d="M253 278Q261 222 275 177" pathLength="1"
+						fill="none" stroke="#2337ff" stroke-width="4" stroke-linecap="round"/>
+					<path class="turn" d="M275 177Q358 91 487 89" pathLength="1"
+						fill="none" stroke="#2337ff" stroke-width="4" stroke-linecap="round"/>
+					<g class="hesitation" transform="translate(275 178)" fill="none" stroke="#2337ff" stroke-width="2">
+						<circle r="21" stroke-dasharray="2 5"/>
+						<path d="M-6-5V5M6-5V5" stroke-width="3" stroke-linecap="round"/>
+					</g>
+
+					<g class="way-sign" transform={mode === 'after' ? 'translate(312 170)' : 'translate(410 103)'}>
+						<path d="M-6 2 33 2 42 12H-14Z" fill="#a59378" opacity=".55"/>
+						<path d="M-5 5V-43H3V5Z" fill="#bc9470" stroke="#765d50" stroke-width="2"/>
+						<path d="M-22-54H10L29-43 10-32H-22Z" fill="#efbb4d" stroke="#5f493b" stroke-width="2" stroke-linejoin="round"/>
+						<path d="M-12-43H13M6-49 13-43 6-37" fill="none" stroke="#392d2b" stroke-width="3" stroke-linecap="round"/>
+						<path d="M-20-51H7" fill="none" stroke="#ffe3a2" stroke-width="2"/>
+					</g>
+
+					<g class="walker" transform={mode === 'after' ? 'translate(487 89)' : 'translate(275 177)'}>
+						<ellipse cx="0" cy="2" rx="15" ry="5" fill="#33415c" opacity=".24"/>
+						<path d="M-9 0H10L13 5H-13Z" fill="#d6c6ac"/>
+						<path d="M-9-3V-15Q-9-25 0-25T9-15V-3Z" fill="#2337ff" stroke="#fff9e9" stroke-width="2"/>
+						<circle cx="0" cy="-30" r="8" fill="#fff9e9" stroke="#243472" stroke-width="2"/>
+						<path d="M-3-30H3" stroke="#243472" stroke-width="2" stroke-linecap="round"/>
+					</g>
+				</svg>
+				<figcaption>{caption}</figcaption>
+			</figure>
+		))}
+	</div>
+</div>
+
+<style>
+	.crossing-boards {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.crossing-card {
+		margin: 0;
+		min-width: 0;
+		border: 1px solid #d8cbbb;
+		border-radius: 12px;
+		background: #fcf8ed;
+		box-shadow: 0 2px 0 #e4d8c6, 0 12px 26px #68574110;
+		overflow: hidden;
+	}
+
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	figcaption {
+		border-top: 1px solid #e3d8c6;
+		padding: .65rem 1rem;
+		color: #39372f;
+		font-size: .85rem;
+		line-height: 1.5;
+	}
+
+	.board-edge,
+	.board-landmarks {
+		opacity: var(--board-depth, 1);
+	}
+
+	.before .turn,
+	.after .hesitation,
+	.sequence {
+		display: none;
+	}
+
+	@media (min-width: 820px) {
+		.crossing-boards {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 820px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+		:global([data-story-ready]) .crossing-boards {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		:global([data-story-ready]) .before,
+		:global([data-story-ready]) .after {
+			display: none;
+		}
+
+		:global([data-story-ready]) .sequence {
+			display: block;
+		}
+
+		.sequence .approach,
+		.sequence .turn {
+			stroke-dasharray: 1 1;
+			stroke-dashoffset: 1;
+		}
+	}
+</style>

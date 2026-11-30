@@ -208,6 +208,7 @@
       <path fill="#0F1219" d="M447 242 Q446 251 438 253 Q429 254 428 247 Q427 238 435 234 Q445 230 447 238Z"/>
     </g>
 
+    <circle id="studio-cable-outlet" cx="526" cy="273" r="0" aria-hidden="true"/>
     <!-- AI 에이전트 · 손에 든 커넥터와 케이블 -->
     <g class="paper-stand paper-face" style="--lift-delay: 720ms">
       <g transform="translate(638 285)">

@@ -1,0 +1,398 @@
+---
+import StudioCrossing from './StudioCrossing.astro';
+import { SITE_TITLE, sitePath } from '../consts';
+
+const blog = sitePath('/blog/');
+---
+
+<div class="studio-story" data-studio-story>
+	<svg class="story-cable" data-story-cable aria-hidden="true" focusable="false">
+		<path class="cable-track" />
+		<path class="cable-ink" />
+	</svg>
+
+	<section class="studio-intro" aria-labelledby="studio-title">
+		<slot />
+		<h1 id="studio-title">{SITE_TITLE}</h1>
+		<p>글과 작업 기록을 모으는 공간입니다.</p>
+		<div class="intro-links">
+			<a href={blog}>글 목록 보기 <span aria-hidden="true">→</span></a>
+			<a href="#studio-rule">이야기 따라가기 <span aria-hidden="true">↓</span></a>
+		</div>
+	</section>
+
+	<div class="story-scenes">
+		<section class="story-scene story-spread" id="studio-rule" aria-labelledby="rule-title" data-rule>
+			<span class="story-knot" aria-hidden="true" data-cable-stop></span>
+			<div class="scene-copy">
+				<h2 id="rule-title">한 줄이 길이 되기까지</h2>
+				<p>처음 온 사람도 길을 찾을 수 있을까? 법전을 펼치고, 작은 종이 마을에 놓을 안내 문장을 적었습니다.</p>
+			</div>
+			<div class="rule-sheet">
+				<div class="rule-paper">
+					<div class="rule-sign" aria-hidden="true">
+						<span>→</span>
+					</div>
+					<p class="rule-line">표지판이 있는 길로<br />가세요.</p>
+					<svg class="rule-underline" viewBox="0 0 260 24" aria-hidden="true" preserveAspectRatio="none">
+						<path d="M4 14Q77 5 138 12T256 9" pathLength="1" />
+					</svg>
+				</div>
+			</div>
+		</section>
+
+		<section class="story-scene story-trial" aria-labelledby="trial-title" data-trial>
+			<span class="story-knot" aria-hidden="true" data-cable-stop></span>
+			<div class="trial-stage story-spread" data-trial-stage>
+				<div class="scene-copy">
+					<h2 id="trial-title">직접 걸어본다</h2>
+					<p>길을 고른 뒤에야 안내가 보였습니다. 표지판을 갈림길 앞으로 옮겨 같은 길을 다시 걸어봅니다.</p>
+				</div>
+				<StudioCrossing />
+			</div>
+		</section>
+
+		<section class="story-scene story-spread story-observation" aria-labelledby="observation-title">
+			<span class="story-knot" aria-hidden="true" data-cable-stop></span>
+			<div class="scene-copy">
+				<h2 id="observation-title">어디서 멈췄을까</h2>
+				<p>위에서 두 경로를 겹쳐 봤습니다. 처음 발이 멈춘 곳은 오른쪽 길 위가 아니라, 어느 쪽으로 갈지 골라야 했던 갈림길이었습니다.</p>
+			</div>
+			<figure class="sketch-sheet">
+				<svg viewBox="0 0 510 244" aria-hidden="true" focusable="false">
+					<path d="M237 219Q242 174 258 130Q181 56 67 50M258 130Q333 65 451 70"
+						fill="none" stroke="#dacce0" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>
+					<path d="M235 219Q242 171 256 130Q177 52 67 53M256 130Q338 65 450 69"
+						fill="none" stroke="#b9abc2" stroke-width="2" stroke-linecap="round"/>
+					<path d="M237 214Q243 169 260 129Q332 67 440 69" fill="none"
+						stroke="#2337ff" stroke-width="4" stroke-linecap="round"/>
+					<path d="M225 215Q230 168 247 132" fill="none"
+						stroke="#5d5368" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round"/>
+					<path d="M433 60 445 69 433 78" fill="none" stroke="#2337ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+					<path d="M250 107c19-2 32 9 32 23s-16 27-32 25-27-15-24-29s12-18 24-19"
+						fill="none" stroke="#ac6626" stroke-width="3" stroke-linecap="round"/>
+					<path d="M226 135Q202 152 181 156H139M190 150l-10 6 10 5" fill="none"
+						stroke="#ac6626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+					<text x="54" y="162" fill="#783c15" font-size="21" font-weight="700">멈춘 곳</text>
+				</svg>
+				<figcaption>
+					<span><i class="line-key first" aria-hidden="true"></i> 처음 걸은 길</span>
+					<span><i class="line-key" aria-hidden="true"></i> 표지판을 옮긴 뒤</span>
+				</figcaption>
+			</figure>
+		</section>
+
+		<section class="story-scene story-spread story-ending" aria-labelledby="ending-title">
+			<span class="story-knot" aria-hidden="true" data-cable-stop></span>
+			<div class="scene-copy">
+				<h2 id="ending-title">기록으로 남긴다</h2>
+				<p>다음에 길을 만드는 날, 이번에 배운 것을 다시 꺼내 볼 수 있도록.</p>
+				<a class="ending-link" href={blog}>글 목록 보기 <span aria-hidden="true">→</span></a>
+			</div>
+			<div class="record-book">
+				<blockquote>안내는 길을 고르기 전에<br />보여야 한다.</blockquote>
+				<span class="record-ribbon" data-cable-end aria-hidden="true"></span>
+			</div>
+		</section>
+	</div>
+</div>
+
+<style>
+	.studio-story {
+		--cable: #2337ff;
+		--rail: 9px;
+		position: relative;
+		display: flow-root;
+	}
+
+	.studio-intro {
+		max-width: 720px;
+		margin-inline: auto;
+		padding-bottom: clamp(3rem, 7vw, 6rem);
+	}
+
+	.intro-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .5rem 1.5rem;
+	}
+
+	.intro-links a {
+		position: relative;
+		z-index: 2;
+	}
+
+	.story-cable {
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		pointer-events: none;
+	}
+
+	.story-cable path {
+		fill: none;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.cable-track {
+		stroke: #2337ff2c;
+		stroke-width: 2;
+	}
+
+	.cable-ink {
+		stroke: var(--cable);
+		stroke-width: 3;
+	}
+
+	.story-scenes {
+		position: relative;
+		border-inline-end: 2px solid #2337ff31;
+		margin-inline-end: calc(var(--rail) - 1px);
+	}
+
+	[data-guide-ready] .story-scenes {
+		border-color: transparent;
+	}
+
+	.story-scene {
+		position: relative;
+		padding: clamp(2.5rem, 6vw, 5.75rem) clamp(1.4rem, 5.5vw, 4rem) clamp(2.5rem, 6vw, 5.75rem) 0;
+		scroll-margin-top: 1rem;
+	}
+
+	.story-scene + .story-scene {
+		border-top: 1px solid #e4e5ef;
+	}
+
+	.story-spread {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(1.25rem, 5vw, 4.5rem);
+	}
+
+	.scene-copy h2 {
+		font-size: clamp(1.75rem, 4.2vw, 3.1rem);
+		letter-spacing: -.045em;
+		line-height: 1.16;
+	}
+
+	.scene-copy p {
+		margin: .85rem 0 0;
+		word-break: keep-all;
+	}
+
+	.story-knot {
+		position: absolute;
+		z-index: 2;
+		box-sizing: border-box;
+		top: clamp(3.1rem, 8vw, 7.5rem);
+		right: -7px;
+		width: 12px;
+		height: 12px;
+		border: 2px solid var(--cable);
+		border-radius: 50%;
+		background: #fff;
+		pointer-events: none;
+	}
+
+	.story-knot[data-reached] {
+		background: var(--cable);
+		box-shadow: 0 0 0 3px #e9edff;
+	}
+
+	.rule-sheet {
+		padding: clamp(.65rem, 2vw, 1.5rem);
+		border-radius: 12px;
+		background: #ead9c1;
+		box-shadow: inset 0 -4px #cbb293;
+	}
+
+	.rule-paper {
+		position: relative;
+		isolation: isolate;
+		padding: clamp(1.25rem, 5vw, 3rem);
+		background: repeating-linear-gradient(0deg, #fcf7ec, #fcf7ec 7px, #fbf5e9 8px, #fcf7ec 9px);
+		border: 1px solid #d3bda1;
+		border-radius: 4px 20px 4px 4px;
+		box-shadow: 0 4px 0 #baa184;
+	}
+
+	.rule-sign {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		background: #f0c05f;
+		color: #493620;
+		font-size: 1.4rem;
+		font-weight: 700;
+		line-height: 1;
+		rotate: -5deg;
+		border: 1px solid #a67433;
+		border-radius: 5px;
+		box-shadow: 2px 3px #d7bd97;
+	}
+
+	.rule-line {
+		position: relative;
+		z-index: 1;
+		width: fit-content;
+		margin: 1rem 0 .05rem;
+		font-size: clamp(1.3rem, 4vw, 2.6rem);
+		font-weight: 700;
+		letter-spacing: -.05em;
+		line-height: 1.34;
+		word-break: keep-all;
+	}
+
+	.rule-underline {
+		display: block;
+		width: min(87%, 16rem);
+		height: .9rem;
+		margin-top: -.15rem;
+		overflow: visible;
+	}
+
+	.rule-underline path {
+		fill: none;
+		stroke: var(--cable);
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-dasharray: 1 1;
+		stroke-dashoffset: var(--rule-ink, 0);
+	}
+
+	.sketch-sheet {
+		min-width: 0;
+		margin: 0;
+		padding: clamp(.55rem, 2vw, 1.3rem);
+		border: 1px solid #dbcfdf;
+		border-radius: 12px;
+		background: #f7f1f8;
+		box-shadow: 0 3px #ded4e6;
+	}
+
+	.sketch-sheet svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.sketch-sheet figcaption {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .3rem 1.15rem;
+		font-size: .83rem;
+		color: #433e53;
+	}
+
+	.sketch-sheet figcaption span {
+		display: inline-flex;
+		align-items: center;
+		gap: .45rem;
+	}
+
+	.line-key {
+		width: 1.2rem;
+		border-block-start: 3px solid var(--cable);
+	}
+
+	.line-key.first {
+		border-block-start: 3px dashed #5d5368;
+	}
+
+	.record-book {
+		position: relative;
+		padding: clamp(.7rem, 3vw, 1.6rem);
+		background: #29365a;
+		border-radius: 6px 12px 12px 6px;
+		box-shadow: 0 4px #1a274a;
+	}
+
+	.record-book blockquote {
+		padding: clamp(.8rem, 4vw, 2.2rem);
+		margin: 0;
+		border: 1px solid #e7d5b5;
+		border-inline-start: 4px solid #dacbae;
+		border-radius: 2px 6px 6px 2px;
+		background: repeating-linear-gradient(#fcf5e8 0 26px, #e6d8c0 26px 27px);
+		color: #1b294c;
+		font-size: clamp(1.1rem, 3vw, 2rem);
+		font-weight: 700;
+		line-height: 1.6;
+		word-break: keep-all;
+	}
+
+	.record-ribbon {
+		position: absolute;
+		right: 1.3rem;
+		bottom: -.75rem;
+		width: .45rem;
+		height: 1.25rem;
+		border-radius: 2px;
+		background: var(--cable);
+	}
+
+	.ending-link {
+		display: inline-block;
+		margin-top: 1.2rem;
+		position: relative;
+		z-index: 2;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.story-cable {
+			animation: connect-cable 250ms ease-out 1580ms both;
+		}
+
+		[data-guide-scrolled] .story-cable {
+			animation: none;
+		}
+
+		@keyframes connect-cable {
+			from { opacity: 0; }
+			to { opacity: 1; }
+		}
+	}
+
+	@media (min-width: 820px) {
+		.story-spread {
+			grid-template-columns: minmax(0, .76fr) minmax(0, 1.3fr);
+		}
+
+		.story-observation .scene-copy {
+			grid-column: 2;
+			grid-row: 1;
+		}
+
+		.story-observation {
+			grid-template-columns: minmax(0, 1.3fr) minmax(0, .76fr);
+		}
+
+		.story-observation .sketch-sheet {
+			grid-column: 1;
+			grid-row: 1;
+		}
+	}
+
+	@media (min-width: 820px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+		[data-story-ready] .story-trial {
+			min-height: 155vh;
+		}
+
+		[data-story-ready] .trial-stage {
+			position: sticky;
+			top: clamp(1.25rem, 17vh, 9rem);
+		}
+	}
+</style>
+
+<script>
+	import { connectStudioStory } from './studioStoryMotion';
+	document.querySelectorAll<HTMLElement>('[data-studio-story]').forEach(connectStudioStory);
+</script>
