@@ -1,11 +1,18 @@
 ---
+import { getCollection } from 'astro:content';
 import HeroMe from '../assets/hero-me.svg';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import PaperDoor from '../components/PaperDoor.astro';
 import StudioStory from '../components/StudioStory.astro';
 import VisitorStats from '../components/VisitorStats.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE, sitePath } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const latest = posts[0];
 ---
 
 <!doctype html>
@@ -19,6 +26,14 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			<StudioStory>
 				<HeroMe id="studio-hero" />
 			</StudioStory>
+			{latest && (
+				<PaperDoor
+					title={latest.data.title}
+					href={sitePath(`/blog/${latest.id}/`)}
+					pubDate={latest.data.pubDate}
+					number={posts.length}
+				/>
+			)}
 		</main>
 		<Footer>
 			<VisitorStats />

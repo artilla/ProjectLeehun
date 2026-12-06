@@ -1,0 +1,598 @@
+---
+interface Props {
+	title: string;
+	href: string;
+	pubDate: Date;
+	/** 몇 번째 글인지 (문 번호) */
+	number: number;
+}
+
+const { title, href, pubDate, number } = Astro.props;
+
+const seoul = (options: Intl.DateTimeFormatOptions) =>
+	new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', ...options }).formatToParts(pubDate);
+const part = (parts: Intl.DateTimeFormatPart[], type: string) => parts.find((p) => p.type === type)?.value ?? '';
+const ymd = seoul({ year: 'numeric', month: '2-digit', day: '2-digit' });
+const doorDate = `${part(ymd, 'month')}.${part(ymd, 'day')}`;
+const plaqueDate = `${part(ymd, 'year')}.${part(ymd, 'month')}.${part(ymd, 'day')}`;
+const doorNumber = String(number).padStart(2, '0');
+
+// 명판 폭에 맞춰 긴 제목은 줄인다 (전체 제목은 옆 링크에 있다)
+const chars = [...title];
+const plaqueTitle = chars.length > 13 ? `${chars.slice(0, 12).join('')}…` : title;
+
+// 빌드 시점 기준 14일 안에 쓴 글이면 NEW 표시 (사이트는 매시간 다시 빌드된다)
+const isNew = Date.now() - pubDate.valueOf() < 14 * 24 * 60 * 60 * 1000;
+const titleX = isNew ? 326 : 320;
+---
+
+<section class="paper-door" aria-labelledby="paper-door-title" data-paper-door>
+	<div class="door-stage">
+		<div class="door-copy">
+			<h2 id="paper-door-title">가장 최근 기록</h2>
+			<p>작은 종이 집의 문을 열면 마지막으로 남긴 글이 나옵니다.</p>
+			<a class="door-link" href={href}>‘{title}’ 읽기 <span aria-hidden="true">→</span></a>
+		</div>
+
+		<figure class="door-card">
+			<div class="scene" data-door-scene role="img" aria-label={`해 질 녘 팝업북 위 작은 종이 집의 ${doorNumber}번 문이 열리고, 불 켜진 방에서 로봇이 손을 흔든 뒤 ‘${title}’ 명판이 내려오는 그림`}>
+				<svg class="back-layer" viewBox="0 0 640 440" aria-hidden="true" focusable="false">
+					<defs>
+						<linearGradient id="pd-sky" x2="0%" y2="100%">
+							<stop stop-color="#1d2847"/>
+							<stop offset=".42" stop-color="#34416e"/>
+							<stop offset=".7" stop-color="#6f6f9f"/>
+							<stop offset=".88" stop-color="#d4a48f"/>
+							<stop offset="1" stop-color="#efcfa9"/>
+						</linearGradient>
+						<linearGradient id="pd-page-left" x1="0%" y1="100%" x2="100%" y2="0%">
+							<stop stop-color="#fffaf0"/>
+							<stop offset=".88" stop-color="#f7ead6"/>
+							<stop offset="1" stop-color="#e4cfb4"/>
+						</linearGradient>
+						<linearGradient id="pd-page-right">
+							<stop stop-color="#e1cbb0"/>
+							<stop offset=".1" stop-color="#fff4e2"/>
+							<stop offset="1" stop-color="#fffaf0"/>
+						</linearGradient>
+						<linearGradient id="pd-wall" x2="0%" y2="100%">
+							<stop stop-color="#fffaf0"/>
+							<stop offset=".8" stop-color="#f6e9d4"/>
+							<stop offset="1" stop-color="#dfc9ae"/>
+						</linearGradient>
+						<radialGradient id="pd-ground-shadow">
+							<stop stop-color="#423325" stop-opacity=".32"/>
+							<stop offset="1" stop-color="#423325" stop-opacity="0"/>
+						</radialGradient>
+						<linearGradient id="pd-ceiling-ao" x2="0%" y2="100%">
+							<stop stop-color="#6b553f" stop-opacity=".3"/>
+							<stop offset=".45" stop-color="#6b553f" stop-opacity="0"/>
+						</linearGradient>
+						<radialGradient id="pd-lamp-glow" cx="320" cy="152" r="128" gradientUnits="userSpaceOnUse">
+							<stop stop-color="#fff4cf" stop-opacity=".8"/>
+							<stop offset=".35" stop-color="#ffe3a0" stop-opacity=".4"/>
+							<stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+						</radialGradient>
+						<radialGradient id="pd-warm-dot">
+							<stop stop-color="#ffe9b0" stop-opacity=".95"/>
+							<stop offset=".4" stop-color="#ffd98a" stop-opacity=".45"/>
+							<stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+						</radialGradient>
+						<linearGradient id="pd-spill-fill" x2="0%" y2="100%">
+							<stop stop-color="#ffdc8f" stop-opacity=".75"/>
+							<stop offset="1" stop-color="#ffdc8f" stop-opacity="0"/>
+						</linearGradient>
+						<pattern id="pd-stripes" width="12" height="12" patternUnits="userSpaceOnUse">
+							<rect width="6" height="12" fill="#f3e6d1" opacity=".55"/>
+						</pattern>
+						<pattern id="pd-wallpaper" width="12" height="12" patternUnits="userSpaceOnUse">
+							<path d="M6 2.5 8 6 6 9.5 4 6Z" fill="#e6d2b1"/>
+							<circle cx="0" cy="0" r="1" fill="#e6d2b1"/>
+							<circle cx="12" cy="12" r="1" fill="#e6d2b1"/>
+						</pattern>
+						<pattern id="pd-shingles" width="16" height="16" patternUnits="userSpaceOnUse">
+							<rect width="16" height="16" fill="#34437c"/>
+							<path d="M0 8A8 8 0 0 0 16 8" fill="#3d4d8a" stroke="#28356a" stroke-width="1.2"/>
+							<path d="M-8 16A8 8 0 0 0 8 16M8 16A8 8 0 0 0 24 16" fill="#3d4d8a" stroke="#28356a" stroke-width="1.2"/>
+						</pattern>
+						<pattern id="pd-grain" width="160" height="160" patternUnits="userSpaceOnUse">
+							<image id="pd-grain-img" width="160" height="160" href=""/>
+						</pattern>
+						<clipPath id="pd-cabinet-face"><rect x="196" y="64" width="248" height="304"/></clipPath>
+						<clipPath id="pd-niche"><rect x="250" y="110" width="140" height="160"/></clipPath>
+						<clipPath id="pd-board"><path d="M40 26Q40 18 48 18H584Q592 18 592 26V352H40Z"/></clipPath>
+						<filter id="pd-soft" x="-20%" y="-20%" width="140%" height="140%">
+							<feGaussianBlur stdDeviation="2.4"/>
+						</filter>
+						<filter id="pd-paper-edge" x="-10%" y="-10%" width="125%" height="130%">
+							<feDropShadow dx="1" dy="1.5" stdDeviation="0" flood-color="#f5e7d5"/>
+							<feDropShadow dx="1" dy="1" stdDeviation="0" flood-color="#aa927b"/>
+							<feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#473524" flood-opacity=".16"/>
+						</filter>
+						<filter id="pd-cutout" x="-15%" y="-15%" width="135%" height="140%">
+							<feDropShadow dx="1.5" dy="2" stdDeviation="1.4" flood-color="#0d1430" flood-opacity=".35"/>
+						</filter>
+					</defs>
+
+					<!-- 팝업북 뒷장: 해 질 녘 하늘 -->
+					<path fill="#27344e" d="M44 30Q44 22 52 22H588Q596 22 596 30V356H44Z"/>
+					<path fill="url(#pd-sky)" d="M40 26Q40 18 48 18H584Q592 18 592 26V352H40Z"/>
+					<g clip-path="url(#pd-board)">
+						<g id="pd-stars" fill="#fff4dc">
+							<path data-p="0" transform="translate(92 54) scale(1)" d="M0-5 1.2-1.2 5 0 1.2 1.2 0 5-1.2 1.2-5 0-1.2-1.2Z"/>
+							<path data-p="1.3" transform="translate(156 36) scale(.7)" d="M0-5 1.2-1.2 5 0 1.2 1.2 0 5-1.2 1.2-5 0-1.2-1.2Z"/>
+							<path data-p="2.1" transform="translate(222 78) scale(.8)" d="M0-5 1.2-1.2 5 0 1.2 1.2 0 5-1.2 1.2-5 0-1.2-1.2Z"/>
+							<path data-p=".6" transform="translate(408 44) scale(.9)" d="M0-5 1.2-1.2 5 0 1.2 1.2 0 5-1.2 1.2-5 0-1.2-1.2Z"/>
+							<path data-p="2.8" transform="translate(470 100) scale(.6)" d="M0-5 1.2-1.2 5 0 1.2 1.2 0 5-1.2 1.2-5 0-1.2-1.2Z"/>
+							<path data-p="1.8" transform="translate(568 128) scale(.75)" d="M0-5 1.2-1.2 5 0 1.2 1.2 0 5-1.2 1.2-5 0-1.2-1.2Z"/>
+							<path data-p="3.4" transform="translate(118 132) scale(.65)" d="M0-5 1.2-1.2 5 0 1.2 1.2 0 5-1.2 1.2-5 0-1.2-1.2Z"/>
+							<circle cx="182" cy="96" r="1.3"/><circle cx="66" cy="96" r="1.1"/>
+							<circle cx="446" cy="70" r="1.2"/><circle cx="540" cy="36" r="1.1"/><circle cx="582" cy="88" r="1.3"/>
+						</g>
+						<g filter="url(#pd-cutout)">
+							<circle cx="522" cy="66" r="21" fill="#fff1d6"/>
+						</g>
+						<circle cx="514" cy="60" r="4" fill="#f1e0bf"/>
+						<circle cx="529" cy="73" r="2.6" fill="#f1e0bf"/>
+						<circle cx="527" cy="55" r="1.8" fill="#f1e0bf"/>
+						<path fill="#8a8bbb" opacity=".55" d="M84 112Q86 100 100 102Q106 90 122 96Q136 92 140 104Q154 106 150 116H86Q80 116 84 112Z"/>
+						<path fill="#8a8bbb" opacity=".45" d="M448 150Q450 140 462 142Q468 132 482 138Q494 134 498 144Q510 146 506 154H452Q444 154 448 150Z"/>
+						<path fill="#4a5687" d="M40 252Q120 206 212 238T382 228T592 240V352H40Z"/>
+						<path fill="none" stroke="#6b78a8" stroke-width="2" d="M40 252Q120 206 212 238T382 228T592 240"/>
+						<g filter="url(#pd-cutout)">
+							<path fill="#323e68" d="M40 352V270H60L77 253L94 270H104V258H124L141 241L158 258H172V279H192V352Z"/>
+							<path fill="#323e68" d="M448 352V282H466L484 264L502 282H514V262H538L555 245L572 262H592V352Z"/>
+							<path fill="#323e68" d="M144 242V230H150V248Z"/>
+							<path fill="#323e68" d="M562 248V236H568V254Z"/>
+						</g>
+						<g id="pd-town-windows" fill="#3e4a76">
+							<rect x="70" y="276" width="6" height="7" rx="1"/>
+							<rect x="84" y="290" width="6" height="7" rx="1"/>
+							<rect x="134" y="264" width="6" height="7" rx="1"/>
+							<rect x="148" y="280" width="6" height="7" rx="1"/>
+							<rect x="178" y="292" width="6" height="7" rx="1"/>
+							<rect x="478" y="288" width="6" height="7" rx="1"/>
+							<rect x="494" y="302" width="6" height="7" rx="1"/>
+							<rect x="526" y="272" width="6" height="7" rx="1"/>
+							<rect x="548" y="268" width="6" height="7" rx="1"/>
+							<rect x="566" y="288" width="6" height="7" rx="1"/>
+						</g>
+					</g>
+					<path fill="none" stroke="#f5e7d5" stroke-width="3" d="M41.5 352V26Q41.5 19.5 48 19.5H584Q590.5 19.5 590.5 26V352"/>
+
+					<!-- 펼친 책 바닥 -->
+					<ellipse cx="324" cy="398" rx="300" ry="18" fill="url(#pd-ground-shadow)"/>
+					<path fill="#27344e" d="M48 352H592L616 398V404L340 412Q320 418 300 412L24 404V398Z"/>
+					<path fill="#cdb69b" d="M52 350H588L610 394V400L338 406Q320 411 302 406L30 400V394Z"/>
+					<path fill="url(#pd-page-left)" d="M52 350L320 356V406Q312 406 302 402L30 395Z"/>
+					<path fill="url(#pd-page-right)" d="M320 356L588 350L610 395L338 402Q328 406 320 406Z"/>
+					<path fill="none" stroke="#ba9e7e" stroke-opacity=".65" d="M320 358V404"/>
+					<path fill="none" stroke="#ceb494" stroke-opacity=".6" d="M32 390L302 396M338 396L608 390"/>
+					<ellipse id="pd-page-spill" cx="322" cy="384" rx="96" ry="11" fill="url(#pd-warm-dot)" opacity="0"/>
+
+					<!-- 책 위의 종이 소품: 왼쪽 -->
+					<g>
+						<ellipse cx="96" cy="378" rx="30" ry="5" fill="url(#pd-ground-shadow)"/>
+						<path fill="#c8ba95" d="M84 372H108L112 378H80Z"/>
+						<g filter="url(#pd-paper-edge)">
+							<path fill="#547366" stroke="#f0ebcd" stroke-width="3" stroke-linejoin="round" d="M96 302 114 330H106L120 352H104V372H88V352H72L86 330H78Z"/>
+						</g>
+						<path fill="none" stroke="#9baf83" stroke-width="2" opacity=".7" d="M96 310V366"/>
+					</g>
+					<g>
+						<ellipse cx="128" cy="390" rx="22" ry="4" fill="url(#pd-ground-shadow)"/>
+						<path fill="#c8ba95" d="M120 385H136L139 390H117Z"/>
+						<g filter="url(#pd-paper-edge)">
+							<path fill="#62816f" stroke="#f0ebcd" stroke-width="3" stroke-linejoin="round" d="M128 340 141 360H135L145 376H133V385H123V376H111L121 360H115Z"/>
+						</g>
+					</g>
+					<g>
+						<circle id="pd-post-glow" cx="176" cy="300" r="34" fill="url(#pd-warm-dot)" opacity="0"/>
+						<ellipse cx="176" cy="384" rx="16" ry="3.5" fill="url(#pd-ground-shadow)"/>
+						<path fill="#27344e" d="M170 384H182L180 378H172Z"/>
+						<rect x="174.5" y="304" width="3" height="76" fill="#27344e"/>
+						<path fill="none" stroke="#27344e" stroke-width="2.5" stroke-linecap="round" d="M176 306Q176 298 168 298"/>
+						<path fill="#27344e" d="M168 296H184L182 300H170Z"/>
+						<path id="pd-post-lamp" fill="#8e94b4" d="M171 300H181L183 312H169Z"/>
+						<path fill="#27344e" d="M168 312H184L182 315H170Z"/>
+					</g>
+					<g transform="translate(150 394) scale(1.15)">
+						<ellipse cx="0" cy="2" rx="15" ry="5" fill="#33415c" opacity=".24"/>
+						<path d="M-9 0H10L13 5H-13Z" fill="#d6c6ac"/>
+						<path d="M-9-3V-15Q-9-25 0-25T9-15V-3Z" fill="#2337ff" stroke="#fff9e9" stroke-width="2"/>
+						<circle cx="0" cy="-30" r="8" fill="#fff9e9" stroke="#243472" stroke-width="2"/>
+						<path d="M-3-30H3" stroke="#243472" stroke-width="2" stroke-linecap="round"/>
+					</g>
+
+					<!-- 책 위의 종이 소품: 오른쪽 -->
+					<g>
+						<ellipse cx="578" cy="376" rx="22" ry="4" fill="url(#pd-ground-shadow)"/>
+						<path fill="#c8ba95" d="M570 371H586L589 376H567Z"/>
+						<g filter="url(#pd-paper-edge)">
+							<path fill="#547366" stroke="#f0ebcd" stroke-width="3" stroke-linejoin="round" d="M578 322 591 344H585L595 362H583V371H573V362H561L571 344H565Z"/>
+						</g>
+					</g>
+					<g>
+						<ellipse cx="548" cy="390" rx="28" ry="4.5" fill="url(#pd-ground-shadow)"/>
+						<g filter="url(#pd-paper-edge)">
+							<path fill="#6f8f68" stroke="#f0ebcd" stroke-width="3" stroke-linejoin="round" d="M526 388Q520 372 534 368Q536 356 550 358Q564 356 566 370Q578 374 572 388Z"/>
+						</g>
+						<path fill="none" stroke="#9fb88f" stroke-width="1.5" d="M538 380Q544 372 550 376M552 368Q558 364 562 370"/>
+					</g>
+					<g>
+						<ellipse cx="498" cy="392" rx="20" ry="4" fill="url(#pd-ground-shadow)"/>
+						<rect x="495" y="350" width="6" height="40" fill="#8a6d4f"/>
+						<path fill="#c8ba95" d="M490 386H506L509 392H487Z"/>
+						<g filter="url(#pd-paper-edge)">
+							<path fill="#2337ff" stroke="#f5e7d5" stroke-width="2.5" stroke-linejoin="round" d="M478 352V338Q478 326 490 326H506Q518 326 518 338V352Z"/>
+						</g>
+						<path fill="#1a2bd0" d="M481 349H515V352H481Z"/>
+						<rect x="485" y="334" width="10" height="2" rx="1" fill="#f5e7d5"/>
+						<g id="pd-mail-flag" transform="rotate(-90 517 344)">
+							<rect x="516" y="328" width="2.6" height="17" fill="#8a6d4f"/>
+							<path fill="#e8a62c" stroke="#f5e7d5" stroke-width="1.2" d="M518.6 328H530V336H518.6Z"/>
+						</g>
+					</g>
+
+					<!-- 종이 집 -->
+					<ellipse cx="322" cy="372" rx="156" ry="12" fill="url(#pd-ground-shadow)"/>
+					<g filter="url(#pd-paper-edge)">
+						<path fill="#dac3a7" d="M444 66L458 58V360L444 370Z"/>
+						<rect x="196" y="64" width="248" height="306" fill="url(#pd-wall)"/>
+						<path fill="url(#pd-shingles)" d="M184 66 320 14 456 66Z"/>
+					</g>
+					<rect x="196" y="64" width="248" height="306" fill="url(#pd-stripes)"/>
+					<path fill="none" stroke="#fff4e2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M184 66 320 14 456 66"/>
+					<path fill="none" stroke="#c9b08f" stroke-width="1.2" d="M190 68 320 18 450 68"/>
+					<g filter="url(#pd-paper-edge)">
+						<circle cx="320" cy="47" r="12" fill="#f5e7d5"/>
+					</g>
+					<circle cx="320" cy="47" r="8.5" fill="#2a3560"/>
+					<circle id="pd-attic-light" cx="320" cy="47" r="8.5" fill="#ffd98a" opacity="0"/>
+					<path fill="none" stroke="#f5e7d5" stroke-width="1.6" d="M320 38.5V55.5M311.5 47H328.5"/>
+					<path fill="none" stroke="#5d5368" stroke-width="1.4" d="M320 14V5"/>
+					<g id="pd-pennant" transform="rotate(0 320 6)">
+						<path fill="#e8a62c" stroke="#f5e7d5" stroke-width="1" d="M320 5.5 334 9 320 12.5Z"/>
+					</g>
+					<path fill="#ead9bd" d="M188 64H452L446 77H194Z"/>
+					<path fill="none" stroke="#f9efdf" stroke-width="1.5" d="M192 66H448"/>
+					<g fill="#d9c4a6">
+						{Array.from({ length: 20 }, (_, i) => <rect x={202 + i * 12} y="77" width="5" height="5"/>)}
+					</g>
+
+					<g clip-path="url(#pd-cabinet-face)">
+						<path id="pd-door-cast" fill="#423325" opacity="0" filter="url(#pd-soft)" d="M250 112L250 112L250 272L250 272Z"/>
+					</g>
+
+					<!-- 칸 테두리, 모서리 장식, 경첩 -->
+					<rect x="241" y="101" width="158" height="178" rx="5" fill="#efe0c8" filter="url(#pd-paper-edge)"/>
+					<rect x="245" y="105" width="150" height="170" rx="3" fill="none" stroke="#e2cfae"/>
+					<g fill="#e4d0ae" stroke="#cdb69b" stroke-width=".8">
+						<rect x="241.5" y="101.5" width="8" height="8" rx="1"/><rect x="390.5" y="101.5" width="8" height="8" rx="1"/>
+						<rect x="241.5" y="270.5" width="8" height="8" rx="1"/><rect x="390.5" y="270.5" width="8" height="8" rx="1"/>
+					</g>
+					<g fill="#cdb69b">
+						<circle cx="245.5" cy="105.5" r="1.8"/><circle cx="394.5" cy="105.5" r="1.8"/>
+						<circle cx="245.5" cy="274.5" r="1.8"/><circle cx="394.5" cy="274.5" r="1.8"/>
+					</g>
+					<rect x="245" y="126" width="5" height="14" rx="1" fill="#d8b878" stroke="#a88a52" stroke-width=".8"/>
+					<rect x="245" y="240" width="5" height="14" rx="1" fill="#d8b878" stroke="#a88a52" stroke-width=".8"/>
+
+					<!-- 칸 안쪽 -->
+					<g clip-path="url(#pd-niche)">
+						<rect x="250" y="110" width="140" height="160" fill="#f3e4cb"/>
+						<rect x="264" y="124" width="112" height="136" fill="url(#pd-wallpaper)"/>
+						<path fill="#cfb796" d="M250 110H390L376 124H264Z"/>
+						<path fill="#dcc6a6" d="M250 110L264 124V260L250 270Z"/>
+						<path fill="#d3bc9b" d="M390 110L376 124V260L390 270Z"/>
+						<path fill="#e3cfae" d="M250 270L264 260H376L390 270Z"/>
+						<path fill="none" stroke="#d6bf9c" stroke-width=".8" d="M257 266H383M261 263H379"/>
+						<rect x="264" y="124" width="112" height="136" fill="url(#pd-ceiling-ao)"/>
+						<rect id="pd-niche-light" x="250" y="110" width="140" height="160" fill="url(#pd-lamp-glow)" opacity="0" style="mix-blend-mode: screen"/>
+
+						<rect x="270" y="138" width="30" height="36" rx="2" fill="#f5e7d5"/>
+						<rect x="273" y="141" width="24" height="30" rx="1" fill="#2f3c66"/>
+						<circle cx="291" cy="148" r="3.2" fill="#fff1d6"/>
+						<circle cx="279" cy="152" r=".9" fill="#fff4dc"/><circle cx="285" cy="163" r=".8" fill="#fff4dc"/>
+						<path fill="none" stroke="#f5e7d5" stroke-width="1.6" d="M285 141V171M273 156H297"/>
+						<path fill="#e7d5b5" d="M268 174H302L300 177H270Z"/>
+
+						<g transform="rotate(5 356 146)">
+							<rect x="345" y="132" width="22" height="28" rx="1.5" fill="#fffaf0" stroke="#e2d1b4"/>
+							<path stroke="#7d86a8" stroke-width="1.5" stroke-linecap="round" d="M349 142H362M349 147.5H360M349 153H357"/>
+							<circle cx="356" cy="135" r="2.2" fill="#2337ff"/>
+						</g>
+
+						<rect x="338" y="196" width="36" height="3" fill="#c8ab84"/>
+						<path fill="#b39672" d="M342 199H345L344 205Z M366 199H369L368 205Z"/>
+						<rect x="341" y="182" width="4.5" height="14" fill="#2337ff"/>
+						<rect x="346" y="184" width="4" height="12" fill="#547366"/>
+						<rect x="350.5" y="181" width="5" height="15" fill="#60739f"/>
+						<rect x="356" y="185" width="3.5" height="11" fill="#e8a62c"/>
+						<path fill="#2a3560" d="M360 196 364 185 366.5 186 362.5 196Z"/>
+						<path fill="#c8ba95" d="M366 190H373L372 196H367Z"/>
+						<path fill="#547366" d="M369.5 190Q366 184 367 180Q370 183 369.5 190ZM369.5 190Q372 182 375 181Q374 186 369.5 190Z"/>
+
+						<path stroke="#5d5368" stroke-width="1.5" d="M320 124V140"/>
+						<path fill="#2337ff" d="M311 140H329L334 150H306Z"/>
+						<path fill="none" stroke="#7d8dff" stroke-width="1" d="M312 142H328"/>
+						<circle id="pd-bulb" cx="320" cy="151.5" r="3.2" fill="#d9cfb8"/>
+
+						<ellipse cx="318" cy="263" rx="31" ry="5.5" fill="#3a4a86" stroke="#f5e7d5" stroke-width="1.5"/>
+						<ellipse cx="318" cy="263" rx="22" ry="3.6" fill="none" stroke="#5a6aa6" stroke-width="1"/>
+						<path fill="#c9cfdc" d="M346 262H374L371 257H349Z"/>
+						<path fill="#e5e9f0" stroke="#60739f" stroke-width=".8" d="M350 257 352 240H372L371 257Z"/>
+						<path fill="#2a3560" d="M353.5 255 355 243H369.5L368.5 255Z"/>
+						<g id="pd-laptop-screen" opacity="0">
+							<path fill="#b9c4ff" d="M353.5 255 355 243H369.5L368.5 255Z"/>
+							<path stroke="#2337ff" stroke-width="1.2" stroke-linecap="round" d="M357 246.5H364M357.5 249.5H367M357.5 252.5H362"/>
+						</g>
+
+						<!-- 홈 첫 화면의 AI 에이전트 로봇 (축소) -->
+						<ellipse id="pd-robot-shadow" cx="318" cy="263" rx="19" ry="3.6" fill="#141a33" opacity=".3"/>
+						<g id="pd-robot" transform="translate(318 262) scale(.42)">
+							<path fill="none" stroke="#0F1219" stroke-width="3" d="M8 -119 L11 -136"/>
+							<circle id="pd-antenna" cx="11.5" cy="-139" r="8.8" fill="#2337FF"/>
+							<path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.4" d="M-24 -58Q-33 -53 -39 -40Q-45 -25 -42 -1H29Q37 -15 37 -30Q35 -46 16 -57Z"/>
+							<path fill="#0F1219" d="M-23 -57L15 -58Q13 -48 -1 -47Q-15 -46 -23 -52Z"/>
+							<circle cx="-13" cy="-32" r="7.5" fill="#2337FF"/>
+							<g id="pd-robot-arm" transform="rotate(0 -24 -42)">
+								<path fill="#60739F" d="M-22 -42Q-30 -49 -39 -42Q-48 -36 -55 -18Q-58 -9 -51 -4L-36 -4Q-35 -15 -28 -22Q-19 -33 -22 -42Z"/>
+								<path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.5" d="M-33 -13Q-44 -17 -51 -11Q-57 -5 -52 0H-29Z"/>
+							</g>
+							<path fill="#60739F" d="M20 -42Q26 -49 35 -42Q44 -36 51 -18Q54 -9 47 -4L32 -4Q31 -15 24 -22Q15 -33 20 -42Z"/>
+							<path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.5" d="M29 -13Q40 -17 47 -11Q53 -5 48 0H25Z"/>
+							<path fill="#FFFFFF" stroke="#0F1219" stroke-width="2.7" d="M-7 -1Q-6 -12 4 -15Q15 -18 23 -12Q30 -6 27 0H-6Z"/>
+							<ellipse cx="-45" cy="-90" rx="8" ry="13" fill="#2337FF"/>
+							<path fill="#FFFFFF" stroke="#0F1219" stroke-width="1.6" d="M-44 -104Q-39 -119 -22 -122Q-7 -126 12 -122Q33 -119 41 -105Q49 -89 42 -74Q34 -60 17 -57Q1 -54 -19 -57Q-38 -60 -44 -71Q-51 -83 -44 -104Z"/>
+							<path fill="#0F1219" d="M-37 -100Q-32 -110 -20 -110Q-5 -110 9 -106Q23 -102 24 -91Q26 -81 17 -76Q10 -72 -3 -74L-25 -77Q-39 -80 -40 -88Q-41 -94 -37 -100Z"/>
+							<path fill="none" stroke="#FFFFFF" stroke-width="3.8" d="M-30 -87Q-29 -95 -23 -94Q-19 -94 -17 -88M-1 -85Q2 -93 7 -92Q11 -92 12 -86"/>
+							<ellipse cx="41" cy="-80" rx="9.8" ry="14.2" fill="#2337FF"/>
+						</g>
+
+						<rect id="pd-niche-dark" x="250" y="110" width="140" height="160" fill="#2e251d" opacity=".5"/>
+					</g>
+
+					<path fill="#efe0c8" d="M236 270H404L409 282H231Z"/>
+					<path fill="#c9b08f" d="M231 282H409V286H231Z"/>
+					<path id="pd-spill" fill="url(#pd-spill-fill)" opacity="0" d="M250 270H390L414 302H226Z"/>
+
+					<g filter="url(#pd-paper-edge)">
+						<rect x="214" y="338" width="98" height="18" rx="2" fill="#f1e3cc"/>
+						<rect x="328" y="338" width="98" height="18" rx="2" fill="#f1e3cc"/>
+					</g>
+					<rect x="217" y="341" width="92" height="12" rx="1.5" fill="none" stroke="#e0cba8"/>
+					<rect x="331" y="341" width="92" height="12" rx="1.5" fill="none" stroke="#e0cba8"/>
+					<circle cx="263" cy="347" r="2.6" fill="#d8b878" stroke="#a88a52" stroke-width=".8"/>
+					<circle cx="377" cy="347" r="2.6" fill="#d8b878" stroke="#a88a52" stroke-width=".8"/>
+					<path fill="#e7d5b5" d="M190 358H450V368H190Z"/>
+					<path fill="#cdb69b" d="M190 368H450V372H190Z"/>
+
+					<path fill="none" stroke="#8a7a66" stroke-width="1.2" d="M204 86Q320 106 436 86"/>
+					<g id="pd-bunting"></g>
+
+					<rect class="grain" width="640" height="440" fill="url(#pd-grain)" opacity=".9"/>
+				</svg>
+
+				<div class="door" data-door aria-hidden="true">
+					<div class="face front">
+						<svg viewBox="0 0 140 160" preserveAspectRatio="none">
+							<defs>
+								<filter id="pd-label-edge" x="-10%" y="-10%" width="125%" height="135%">
+									<feDropShadow dx="1" dy="1.5" stdDeviation="0" flood-color="#d8c6a6"/>
+									<feDropShadow dx="1" dy="2" stdDeviation="1.2" flood-color="#0b1022" flood-opacity=".35"/>
+								</filter>
+							</defs>
+							<rect width="140" height="160" rx="4" fill="#29365a"/>
+							<path fill="none" stroke="#3f4d7a" stroke-width="2" d="M2 158V5Q2 2 5 2H137"/>
+							<path fill="none" stroke="#1c2747" stroke-width="2" d="M138 4V155Q138 158 135 158H3"/>
+							<rect x="14" y="14" width="112" height="72" rx="3" fill="#2e3c66"/>
+							<path fill="none" stroke="#1c2747" stroke-width="2" d="M14 86V17Q14 14 17 14H126"/>
+							<path fill="none" stroke="#45548a" stroke-width="2" d="M126 14V83Q126 86 123 86H14"/>
+							<rect x="14" y="98" width="112" height="48" rx="3" fill="#2e3c66"/>
+							<path fill="none" stroke="#1c2747" stroke-width="2" d="M14 146V101Q14 98 17 98H126"/>
+							<path fill="none" stroke="#45548a" stroke-width="2" d="M126 98V143Q126 146 123 146H14"/>
+							<g filter="url(#pd-label-edge)">
+								<rect x="40" y="28" width="60" height="42" rx="3" fill="#fcf5e8"/>
+							</g>
+							<circle cx="44.5" cy="32.5" r="1.6" fill="#c9a86a"/><circle cx="95.5" cy="32.5" r="1.6" fill="#c9a86a"/>
+							<text x="70" y="57.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1b294c" letter-spacing="1">{doorNumber}</text>
+							<text x="56" y="126" text-anchor="middle" font-size="11" fill="#c9d0ea" letter-spacing="1.5">{doorDate}</text>
+							<circle cx="119" cy="92" r="5.2" fill="#e3c27e" stroke="#a88a52" stroke-width="1.2"/>
+							<circle cx="117.6" cy="90.6" r="1.6" fill="#fbe9bf"/>
+							<path fill="#141a2e" d="M118 101.5a1.6 1.6 0 1 1 2 0L120.6 106H117.4Z"/>
+							<path fill="none" stroke="#e8a62c" stroke-width="1" d="M119 96Q114 106 108 113"/>
+							<g transform="rotate(14 108 120)">
+								<rect x="101" y="112" width="15" height="21" rx="2" fill="#fcf5e8"/>
+								<circle cx="108.5" cy="115.5" r="1.4" fill="#2e3c66"/>
+								<path stroke="#7d86a8" stroke-width="1.2" stroke-linecap="round" d="M104.5 122H112.5M104.5 126H110.5"/>
+							</g>
+							<rect class="grain" width="140" height="160" fill="url(#pd-grain)" opacity=".8"/>
+						</svg>
+						<div class="shade" data-shade="front"></div>
+					</div>
+					<div class="face back">
+						<svg viewBox="0 0 140 160" preserveAspectRatio="none">
+							<rect width="140" height="160" rx="4" fill="#eadcc3"/>
+							<rect x="8" y="8" width="124" height="144" rx="2" fill="none" stroke="#d8c6a8" stroke-width="1.5"/>
+							<path fill="#dfcfb2" d="M8 76H132V84H8Z"/>
+							<path stroke="#ddcdb1" stroke-width="1" d="M18 30L52 22M24 120L60 112M84 50L122 42M88 132L118 126"/>
+							<rect class="grain" width="140" height="160" fill="url(#pd-grain)"/>
+						</svg>
+						<div class="shade" data-shade="back"></div>
+					</div>
+					<div class="edge"></div>
+				</div>
+
+				<svg class="front-layer" viewBox="0 0 640 440" aria-hidden="true" focusable="false">
+					<defs>
+						<filter id="pd-plaque-edge" x="-10%" y="-20%" width="125%" height="160%">
+							<feDropShadow dx="1" dy="1.5" stdDeviation="0" flood-color="#f5e7d5"/>
+							<feDropShadow dx="1" dy="1" stdDeviation="0" flood-color="#aa927b"/>
+							<feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#473524" flood-opacity=".18"/>
+						</filter>
+					</defs>
+					<g id="pd-plaque" opacity="0">
+						<circle cx="262" cy="287.5" r="1.8" fill="#a88a52"/>
+						<circle cx="378" cy="287.5" r="1.8" fill="#a88a52"/>
+						<path stroke="#8a7a66" stroke-width="1.2" d="M262 288V299M378 288V299"/>
+						<g filter="url(#pd-plaque-edge)">
+							<rect x="236" y="298" width="168" height="36" rx="4" fill="#fcf5e8"/>
+						</g>
+						<rect x="236" y="298" width="168" height="36" rx="4" fill="none" stroke="#e7d5b5"/>
+						{isNew && (
+							<g>
+								<rect x="244" y="305" width="22" height="9" rx="4.5" fill="#2337ff"/>
+								<text x="255" y="311.8" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fff">NEW</text>
+							</g>
+						)}
+						<text x={titleX} y="315" text-anchor="middle" font-size="13" font-weight="700" fill="#1b294c">{plaqueTitle}</text>
+						<text x={titleX} y="328" text-anchor="middle" font-size="8.5" fill="#7a6a55" letter-spacing=".5">{plaqueDate}</text>
+					</g>
+				</svg>
+			</div>
+			<figcaption data-door-caption>문을 열어 최근 글을 확인해 보세요</figcaption>
+		</figure>
+	</div>
+</section>
+
+<style>
+	.paper-door {
+		position: relative;
+		padding-block: clamp(2.5rem, 6vw, 5.75rem);
+		border-top: 1px solid #e4e5ef;
+	}
+
+	.door-stage {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(1.25rem, 5vw, 4.5rem);
+	}
+
+	.door-copy h2 {
+		font-size: clamp(1.75rem, 4.2vw, 3.1rem);
+		letter-spacing: -.045em;
+		line-height: 1.16;
+	}
+
+	.door-copy p {
+		margin: .85rem 0 0;
+		word-break: keep-all;
+	}
+
+	.door-link {
+		display: inline-block;
+		margin-top: 1.2rem;
+		word-break: keep-all;
+	}
+
+	/* 홈의 crossing-card와 같은 카드 */
+	.door-card {
+		min-width: 0;
+		margin: 0;
+		border: 1px solid #d8cbbb;
+		border-radius: 12px;
+		background: #fcf8ed;
+		box-shadow: 0 2px 0 #e4d8c6, 0 12px 26px #68574110;
+		overflow: hidden;
+	}
+
+	.door-card figcaption {
+		border-top: 1px solid #e3d8c6;
+		padding: .65rem 1rem;
+		color: #39372f;
+		font-size: .85rem;
+		line-height: 1.5;
+	}
+
+	.scene {
+		position: relative;
+		aspect-ratio: 640 / 440;
+		perspective: 1100px;
+		perspective-origin: 50% 42%;
+	}
+
+	.scene > svg {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.front-layer { pointer-events: none; }
+
+	/* 칸 입구(뷰박스 250,110 ~ 390,270)에 정확히 겹치는 문 */
+	.door {
+		position: absolute;
+		left: 39.0625%;
+		top: 25%;
+		width: 21.875%;
+		height: 36.3636%;
+		transform-origin: 0 50%;
+		transform-style: preserve-3d;
+		will-change: transform;
+	}
+
+	.face {
+		position: absolute;
+		inset: 0;
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+		border-radius: 3px;
+		overflow: hidden;
+	}
+
+	.face svg { display: block; width: 100%; height: 100%; }
+	.back { transform: rotateY(180deg); }
+
+	.shade {
+		position: absolute;
+		inset: 0;
+		background: #141a2e;
+		opacity: 0;
+	}
+
+	.back .shade { background: #3b2f24; }
+
+	/* 문을 열었을 때 보이는 판지 두께 */
+	.edge {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 4px;
+		height: 100%;
+		transform-origin: 100% 50%;
+		transform: rotateY(-90deg);
+		background: linear-gradient(#cdb69b, #b39876);
+	}
+
+	.grain { mix-blend-mode: multiply; }
+
+	@media (min-width: 820px) {
+		.door-stage {
+			grid-template-columns: minmax(0, .76fr) minmax(0, 1.3fr);
+		}
+	}
+
+	@media (max-width: 819px) {
+		.scene { cursor: pointer; }
+	}
+
+	@media (min-width: 820px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+		.paper-door[data-door-ready] {
+			min-height: 210vh;
+		}
+
+		[data-door-ready] .door-stage {
+			position: sticky;
+			top: clamp(1.25rem, 14vh, 8rem);
+		}
+	}
+</style>
+
+<script>
+	import { connectPaperDoor } from './paperDoorMotion';
+	document.querySelectorAll<HTMLElement>('[data-paper-door]').forEach(connectPaperDoor);
+</script>
