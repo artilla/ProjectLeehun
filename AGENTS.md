@@ -1,3 +1,7 @@
+## 응답 언어
+
+사용자에게 보내는 답변과 작업 보고는 항상 한국어로 작성한다.
+
 ## Development
 
 When starting the dev server, use background mode:
